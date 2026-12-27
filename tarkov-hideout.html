@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>タルコフ ハイドアウト素材リスト</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #131412; --panel: #1d1f1b; --raise: #292c26; --line: #363a32;
+    --text: #e3e0d3; --muted: #a09f90; --accent: #d2b877; --on-accent: #1b180f;
+    --fir: #9fd07a; --fir-bg: #263420;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 "Yu Gothic UI", "Hiragino Sans", "Meiryo", system-ui, sans-serif; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding-top: 10px; }
+  h1 { font-size: 17px; margin: 0; }
+  nav { display: flex; gap: 4px; margin-right: auto; }
+  nav button { border: 0; background: none; padding: 8px 14px; color: var(--muted); border-bottom: 3px solid transparent; }
+  nav button[aria-selected=true] { color: var(--text); border-color: var(--accent); font-weight: 700; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0; }
+  input[type=search] { flex: 1 1 240px; min-width: 0; padding: 9px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  select { padding: 7px 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; max-width: 100%; }
+  .check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+  main { padding-top: 14px; padding-bottom: 96px; }
+
+  .btn { border: 1px solid var(--line); background: var(--raise); border-radius: 6px; padding: 6px 12px; }
+  .btn:hover { border-color: var(--muted); }
+  .btn.main { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 700; }
+  .btn[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+  .link { border: 0; background: none; padding: 4px 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  .link:hover { color: var(--text); }
+  .note { color: var(--muted); font-size: 13px; }
+  .intro { background: var(--panel); border-radius: 8px; padding: 14px 18px; margin-bottom: 14px; }
+  .intro ol { margin: 6px 0 10px; padding-left: 1.4em; }
+  .sec { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; margin: 0 0 10px; }
+  .sec h2 { font-size: 18px; margin: 0; }
+  .sec.later { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .sec .link { margin-left: auto; }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+  .tag { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 4px; background: var(--raise); color: var(--muted); white-space: nowrap; }
+  .tag.fir { background: var(--fir-bg); color: var(--fir); font-weight: 700; }
+  .tag.now { color: var(--accent); }
+  .tag.ready { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+
+  .icon { flex: none; width: 52px; height: 52px; border-radius: 4px; background: #0b0c0a; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; font-size: 10px; line-height: 1.2; text-align: center; color: var(--muted); }
+  .icon img { width: 100%; height: 100%; object-fit: contain; }
+  .icon.s { width: 34px; height: 34px; font-size: 8px; }
+
+  .item { background: var(--panel); border-radius: 8px; margin-bottom: 6px; content-visibility: auto; contain-intrinsic-size: auto 82px; }
+  .row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 82px auto; gap: 14px; align-items: center; padding: 10px 14px; }
+  .name { font-weight: 700; overflow-wrap: anywhere; }
+  .sub { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-top: 2px; }
+  .left { text-align: right; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .left b { font-size: 26px; }
+  .left.ok { color: var(--muted); }
+  .steps { display: grid; gap: 4px; width: 240px; }
+  .step { display: grid; grid-template-columns: 72px 34px 46px 34px 1fr; align-items: center; }
+  .step .lab { font-size: 12px; color: var(--muted); }
+  .step.fir .lab { color: var(--fir); font-weight: 700; }
+  .step button { height: 32px; border: 1px solid var(--line); background: var(--raise); font-size: 18px; line-height: 1; padding: 0; }
+  .step button:first-of-type { border-radius: 6px 0 0 6px; }
+  .step button:last-of-type { border-radius: 0 6px 6px 0; }
+  .step button:hover { background: var(--line); }
+  .step input { width: 100%; height: 32px; text-align: center; border: 1px solid var(--line); border-width: 1px 0; background: var(--bg); border-radius: 0; padding: 0; font-variant-numeric: tabular-nums; }
+  .step .of { padding-left: 8px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .uses { list-style: none; margin: 0; padding: 4px 14px 12px 80px; }
+  .uses li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 5px 0; border-top: 1px solid var(--line); }
+  .uses button { text-align: left; color: var(--text); }
+  .uses .num { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+  .card { background: var(--panel); border-radius: 8px; padding: 14px 16px; margin-bottom: 8px; }
+  .card.off { opacity: .65; }
+  .head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .head h2 { font-size: 16px; margin: 0; }
+  .head .acts { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .obj { list-style: none; margin: 10px 0 0; padding: 0; }
+  .obj li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+  .obj .have { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .obj .have.ok { color: var(--accent); }
+  .obj .give { display: flex; gap: 10px; justify-content: flex-end; align-items: center; }
+  .levels { display: flex; gap: 4px; }
+  .levels button { border: 1px solid var(--line); background: none; border-radius: 6px; padding: 4px 10px; color: var(--muted); }
+  .levels button[aria-pressed=true] { background: var(--raise); color: var(--accent); border-color: var(--accent); }
+
+  dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; width: min(520px, calc(100vw - 32px)); }
+  dialog::backdrop { background: #000a; }
+  dialog h2 { margin: 0 0 10px; font-size: 18px; }
+  dialog h3 { margin: 18px 0 4px; font-size: 15px; }
+  dialog p { margin: 4px 0 8px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  #ask .acts, #settings .close { margin-top: 18px; justify-content: flex-end; }
+  #toast { position: fixed; z-index: 9; left: 50%; bottom: 20px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); display: flex; gap: 16px; align-items: center; padding: 10px 18px; border-radius: 8px; background: var(--text); color: var(--bg); }
+  #toast button { border: 0; background: none; color: inherit; font-weight: 700; text-decoration: underline; white-space: nowrap; }
+
+  @media (max-width: 720px) {
+    .row { grid-template-columns: 52px minmax(0, 1fr) auto; }
+    .steps { grid-column: 1 / -1; width: 100%; }
+    .step { grid-template-columns: 80px 48px 1fr 48px 64px; }
+    .step button, .step input { height: 40px; }
+    .uses { padding-left: 14px; }
+    nav button { padding: 8px 10px; }
+    .head .acts { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <h1>ハイドアウト素材</h1>
+      <nav role="tablist">
+        <button role="tab" data-tab="items">アイテム</button>
+        <button role="tab" data-tab="hideout">設備</button>
+      </nav>
+      <button class="btn" id="openSettings">設定</button>
+    </div>
+    <div class="tools" id="tools"></div>
+  </div>
+</header>
+<main class="wrap" id="view"></main>
+
+<dialog id="settings"></dialog>
+<dialog id="ask"></dialog>
+<div id="toast" role="status" hidden><span></span><button>元に戻す</button></div>
+
+<script id="seed" type="application/json">{"at":"2026-12-27T02:50:06.425Z","items":{"5d1b317c86f7742523398392":["ハンドドリル","Hand drill","Hand drill","Hand drill"],"59e35ef086f7741777737012":["袋入りのネジ","Screws","Pack of screws","Screws"],"590c5bbd86f774785762df04":["WD-40 (100ml)","WD-40","WD-40 (100ml)","WD-40"],"5449016a4bdc2d6f028b456f":["ルーブル紙幣","RUB","Roubles","RUB"],"590c31c586f774245e3141b2":["箱入りのクギ","Nails","Pack of nails","Nails"],"59e35de086f7741778269d84":["電動ドリル","Drill","Electric drill","Drill"],"569668774bdc2da2298b4568":["ユーロ紙幣","EUR","Euros","EUR"],"57347c5b245977448d35f6e1":["ボルト","Bolts","Bolts","Bolts"],"57347c77245977448d35f6e2":["ナット","Nuts","Screw nuts","Nuts"],"590c35a486f774273531c822":["シュストリロ シーリングフォーム","Shus","Shustrilo sealing foam","Shus"],"60391afc25aff57af81f7085":["ラチェットレンチ","Ratchet","Ratchet wrench","Ratchet"],"57347b8b24597737dd42e192":["マッチ","Matches","Classic matches","Matches"],"5e2af2bc86f7746d3f3c33fc":["ハンティングマッチ","Matches","Hunting matches","HMatches"],"590a373286f774287540368b":["固形燃料","Dry fuel","Dry fuel","DFuel"],"56742c284bdc2d98058b456d":["Crickent ライター","Crickent","Crickent lighter","Crickent"],"5d1c774f86f7746d6620f8db":["電熱線","Helix","Radiator helix","Helix"],"5c06779c86f77426e00dd782":["ビニル絶縁電線","Wires","Bundle of wires","Wires"],"5d1b313086f77425227d1678":["三相監視リレー","Relay","Phase control relay","Relay"],"619cbf476b8a1b37a54eebf8":["軍用コルゲートチューブ","MTube","Military corrugated tube","MTube"],"590a3c0a86f774385a33c450":["スパークプラグ","SPlug","Spark plug","SPlug"],"5d1b2fa286f77425227d1674":["モーター","Motor","Electric motor","Motor"],"619cbfeb6b8a1b37a54eebfa":["Bulbex ラチェットケーブルカッター","Bulbex","Bulbex cable cutter","Bulbex"],"57347c2e24597744902c94a1":["電源ユニット","PSU","Power supply unit","PSU"],"61bf7b6302b3924be92fa8c3":["金属製のスペアパーツ","M.parts","Metal spare parts","M.parts"],"5733279d245977289b77ec24":["カーバッテリー","Car battery","Car battery","Car battery"],"5734779624597737e04bf329":["CPU ファン","CPU fan","CPU fan","CPU fan"],"590a3b0486f7743954552bdb":["プリント基板","PCB","Printed circuit board","PCB"],"590c2c9c86f774245b1f03f2":["コンベックス","MTape","Construction measuring tape","MTape"],"5af04b6486f774195a3ebb49":["Elite ペンチ","Elite","Pliers Elite","Elite"],"60391b0fb847c71012789415":["TP-200 TNT火薬","TP-200","TP-200 TNT brick","TP-200"],"5d1b304286f774253763a528":["液晶パネル","LCD","Working LCD","LCD"],"5d1b2ffd86f77425243e8d17":["NIXXOR レンズ","NIXXOR","NIXXOR lens","NIXXOR"],"590c392f86f77444754deb29":["SSD","SSD","SSD drive","SSD"],"5c13cef886f774072e618e82":["トイレットペーパー","TP","Toilet paper","TP"],"57347c93245977448d35f6e3":["歯磨き粉","Toothpaste","Toothpaste","Toothpaste"],"5c13cd2486f774072c757944":["固形石鹸","Soap","Soap","Soap"],"62a0a098de7ac8199358053b":["千枚通し","Awl","Awl","Awl"],"59e35cbb86f7741778269d83":["コルゲートチューブ","Hose","Corrugated hose","Hose"],"5e2af29386f7746d4159f077":["ケクテープ","KEK","KEKTAPE duct tape","KEK"],"61bf83814088ec1a363d7097":["ソーイングセット","Krasavch.","Sewing kit","Krasavch."],"5d1b327086f7742525194449":["圧力計","PGauge","Pressure gauge","PGauge"],"590c2e1186f77425357b6124":["ツールセット","Toolset","Toolset","Toolset"],"590c346786f77423e50ed342":["ゼノモーフ シーリングフォーム","Xeno","Xenomorph sealing foam","Xeno"],"57347c1124597737fb1379e3":["ダクトテープ","Duct tape","Duct tape","Duct tape"],"5d1b3f2d86f774253763b735":["使い捨て注射器","Syringe","Disposable syringe","Syringe"],"5d1b3a5d86f774252167ba22":["医薬品","Meds","Pile of meds","Meds"],"544fb25a4bdc2dfb738b4567":["救急包帯","Bandage","Aseptic bandage","Bandage"],"62a0a043cf4a99369e2624a5":["OLOLO マルチビタミン","Vitamins","Bottle of OLOLO Multivitamins","Vitamins"],"5b4335ba86f7744d2837a264":["輸血セット","Bloodset","Medical bloodset","Bloodset"],"59e3606886f77417674759a5":["生理食塩水","NaCl","Bottle of saline solution","NaCl"],"5e831507ea0a7c419c2f9bd9":["エスマルヒ 止血帯","Esmarch","Esmarch tourniquet","Esmarch"],"619cc01e0a7c3a1a2731940c":["手術器具","MedTools","Medical tools","MedTools"],"5c0530ee86f774697952d952":["LEDX 静脈発見器","LEDX","LEDX Skin Transilluminator","LEDX"],"5af0534a86f7743b6f354284":["検眼鏡","Ophthalmoscope","Ophthalmoscope","OScope"],"59e36c6f86f774176c10a2a7":["電源ケーブル","Cord","Power cord","Cord"],"62a09ee4cf4a99369e262453":["食用塩","Salt","Can of white salt","Salt"],"590c311186f77424d1667482":["スパナ","Wrench","Wrench","Wrench"],"59faf98186f774067b6be103":["アルカリクリーナー","Alkali","Alkaline cleaner for heat exchangers","Alkali"],"5af0484c86f7740f02001f7f":["マジャイカ コーヒー豆","Majaica","Can of Majaica coffee beans","Majaica"],"59e35abd86f7741778269d82":["炭酸水素ナトリウム","Sodium","Pack of sodium bicarbonate","Sodium"],"5e2af00086f7746d3f3c33f7":["パイプクリーナー","DCleaner","Smoked Chimney drain cleaner","DCleaner"],"5734781f24597737e04bf32a":["DVDドライブ","DVD","DVD drive","DVD"],"590a391c86f774385a33c404":["電磁石","Magnet","Magnet","Magnet"],"590a3cd386f77436f20848cb":["電球形蛍光灯","ES Lamp","Energy-saving lamp","ES Lamp"],"5c06782b86f77426df5407d2":["コンデンサ","Caps","Capacitors","Caps"],"5e2aedd986f7746d404f3aa4":["GreenBat リチウムイオン電池","GreenBat","GreenBat lithium battery","GreenBat"],"544fb5454bdc2df8738b456a":["Leatherman マルチツール","MultiTool","Leatherman Multitool","MultiTool"],"5d1c819a86f774771b0acd6c":["銃器のパーツ","WParts","Weapon parts","WParts"],"62a0a0bb621468534a797ad5":["\"Master\" ヤスリ セット","Master","Set of files \"Master\"","Master"],"5bc9b355d4351e6d1509862a":["#FireKlean ガンオイル","#FireKlean","#FireKlean gun lube","#FireKlean"],"60391a8b3364dc22b04d0ce5":["テルミット","Thermite","Can of thermite","Thermite"],"5c12613b86f7743bbe2c3f76":["機密情報フォルダー","Intelligence","Intelligence folder","Intelligence"],"62a0a124de7ac81993580542":["地形図","Maps","Topographic survey maps","Maps"],"574eb85c245977648157eec3":["Factory plan map","Factory","Factory plan map","Factory"],"590c621186f774138d11ea29":["暗号化された USB フラッシュドライブ","Flash drive","Secure Flash drive","Flash drive"],"590a386e86f77429692b27ab":["故障したハードディスク","HDD","Damaged hard drive","HDD"],"5c052f6886f7746b1e3db148":["軍用 COFDM 無線信号送信機","SG-C10","Military COFDM Wireless Signal Transmitter","SG-C10"],"5c05300686f7746dce784e5d":["VPX フラッシュストレージモジュール","VPX","VPX Flash Storage Module","VPX"],"62a0a16d0b9d3c46de5b6e97":["ミリタリーフラッシュドライブ","MFD","Military flash drive","MFD"],"5d0375ff86f774186372f685":["ミリタリーケーブル","MCable","Military cable","MCable"],"61bf7c024770ee6f9c6b8b53":["SMT データカートリッジ","SMT","Secure magnetic tape cassette","SMT"],"6389c7f115805221fb410466":["GPS 信号増幅器","GPSA","Far-forward GPS Signal Amplifier Unit","GPSA"],"5e2af22086f7746d3f3c33fa":["ポキセラム","Poxeram","Tube of Poxeram cold welding","Poxeram"],"5b4391a586f7745321235ab2":["Wi-Fi カメラ","Camera","WI-FI Camera","Camera"],"590c639286f774151567fa95":["サービスマニュアル","Manual","Tech manual","Manual"],"573478bc24597738002c6175":["ウマの置物","Horse","Horse figurine","Horse"],"573474f924597738002c6174":["チェーンネックレス","Chainlet","Chainlet","Chainlet"],"590c645c86f77412b01304d9":["ダイアリー","Diary","Diary","Diary"],"590c651286f7741e566b6461":["ポケットダイアリー","SDiary","Slim diary","SDiary"],"62a09e73af34e73a266d932a":["BakeEzy レシピ本","BakeEzy","BakeEzy cook book","BakeEzy"],"59e3639286f7741777737013":["青銅のライオン","Lion","Bronze lion figurine","Lion"],"5d235a5986f77443f6329bc6":["金のスカルリング","Skull","Gold skull ring","Skull"],"5734758f24597738025ee253":["金のチェーンネックレス","GoldChain","Golden neck chain","GoldChain"],"59faf7ca86f7740dbe19f6c2":["Roler サブマリーナー","Roler","Roler Submariner gold wrist watch","Roler"],"5d1b376e86f774252519444e":["密造酒 \"フィアス ハッチリング\"","Moonshine","Bottle of Fierce Hatchling moonshine","Moonshine"],"5b7c710788a4506dec015957":["Lucky Scav ジャンクボックス","Junk","Lucky Scav Junk box","Junk"],"5bc9bc53d4351e00367fbcee":["ニワトリの置物","Rooster","Golden rooster figurine","Rooster"],"5d1b392c86f77425243e98fe":["白熱電球","Bulb","Light bulb","Bulb"],"5d1b31ce86f7742523398394":["丸ペンチ","RPliers","Round pliers","RPliers"],"5e2af47786f7746d404f3aaa":["フリースの生地","Fleece","Fleece fabric","Fleece"],"59e3658a86f7741776641ac4":["ネコの置物","Cat","Cat figurine","Cat"],"5734795124597738002c6176":["絶縁テープ","Tape","Insulating tape","Tape"],"57347cd0245977445a2d6ff1":["T型プラグ","T-Plug","T-Shaped plug","T-Plug"],"5696686a4bdc2da3298b456a":["ドル紙幣","USD","Dollars","USD"],"5d0378d486f77420421a5ff4":["軍用パワーフィルター","PFilter","Military power filter","PFilter"],"590c595c86f7747884343ad7":["ガスマスクのフィルター","Filter","Gas mask air filter","Filter"],"5d03775b86f774203e7e0c4b":["フェーズドアレイ アンテナの部品","AESA","Phased array element","AESA"],"6389c85357baa773a825b356":["電圧コンバータ","MCC","Advanced current converter","MCC"],"5d1b39a386f774252339976f":["シリコンチューブ","Tube","Silicone tube","Tube"],"5d1b32c186f774252167a530":["アナログ温度計","Therm.","Analog thermometer","Therm."],"619cbfccbedcde2f5b3f7bdd":["パイプグリップレンチ","PGW","Pipe grip wrench","PGW"],"5d03794386f77420415576f5":["6-STEN-140-M 軍用バッテリー","Tank battery","6-STEN-140-M military battery","Tank battery"],"5df8a77486f77412672a1e3f":["クリスマスツリーの飾り (ヴァイオレット)","Ornament","Christmas tree ornament (Violet)","Ornament"],"5df8a72c86f77412640e2e83":["クリスマスツリーの飾り (シルバー)","Ornament","Christmas tree ornament (Silver)","Ornament"],"5df8a6a186f77412640e2e80":["クリスマスツリーの飾り (レッド)","Ornament","Christmas tree ornament (Red)","Ornament"],"5d40419286f774318526545f":["金切りバサミ","MScissors","Metal cutting scissors","MScissors"],"63a0b208f444d32d6f03ea1e":["フィアスブロウ スレッジハンマー","Sledgehammer","Fierce Blow sledgehammer","Sledgehammer"],"5e2af4d286f7746d4159f07a":["アラミド繊維の生地","Aramid","Aramid fiber fabric","Aramid"],"5e2af41e86f774755a234b67":["コーデュラナイロンの生地","Cordura","Cordura polyamide fabric","Cordura"],"591094e086f7747caa7bb2ef":["アーマーリペアキット","Armor repair kit","Body armor repair kit","Armor repair kit"],"5e2af37686f774755a234b65":["SurvL サバイバルライター","SurvL","SurvL Survivor Lighter","SurvL"],"59e3596386f774176c10a2a2":["PAID 殺虫剤","PAID","PAID AntiRoach spray","PAID"]},"hideout":[{"id":"5d484fc0654e76006657e0ab","n":"スタッシュ","e":"stash","s":0,"b":1,"lv":[{"l":1,"q":[],"r":[]},{"l":2,"q":[["5d473c1e081959000e530190",1]],"r":[{"id":"5d484fc0654e76006657e0ab-2-0","i":["5d1b317c86f7742523398392"],"c":1,"r":0},{"id":"5d484fc0654e76006657e0ab-2-1","i":["59e35ef086f7741777737012"],"c":10,"r":0},{"id":"5d484fc0654e76006657e0ab-2-2","i":["590c5bbd86f774785762df04"],"c":4,"r":0},{"id":"5d484fc0654e76006657e0ab-2-4","i":["5449016a4bdc2d6f028b456f"],"c":2500000,"r":0},{"id":"5d484fc0654e76006657e0ab-2-6","i":["590c31c586f774245e3141b2"],"c":5,"r":0}]},{"l":3,"q":[["5d473c1e081959000e530190",2],["5d388e97081959000a123acf",2]],"r":[{"id":"5d484fc0654e76006657e0ab-3-2","i":["59e35de086f7741778269d84"],"c":2,"r":0},{"id":"5d484fc0654e76006657e0ab-3-3","i":["59e35ef086f7741777737012"],"c":15,"r":0},{"id":"5d484fc0654e76006657e0ab-3-4","i":["5449016a4bdc2d6f028b456f"],"c":8500000,"r":0},{"id":"5d484fc0654e76006657e0ab-3-6","i":["590c31c586f774245e3141b2"],"c":7,"r":0}]},{"l":4,"q":[["5d3b396e33c48f02b81cd9f3",3],["5d484fda654e7600681d9315",3],["5d388e97081959000a123acf",3],["5d484fdf654e7600691aadf8",2]],"r":[{"id":"5d484fc0654e76006657e0ab-4-3","i":["569668774bdc2da2298b4568"],"c":200000,"r":0},{"id":"5d484fc0654e76006657e0ab-4-6","i":["57347c5b245977448d35f6e1"],"c":10,"r":0},{"id":"5d484fc0654e76006657e0ab-4-7","i":["57347c77245977448d35f6e2"],"c":10,"r":0},{"id":"5d484fc0654e76006657e0ab-4-8","i":["590c35a486f774273531c822"],"c":8,"r":0},{"id":"5d484fc0654e76006657e0ab-4-9","i":["60391afc25aff57af81f7085"],"c":2,"r":1}]}]},{"id":"5d388e97081959000a123acf","n":"暖房","e":"heating","s":0,"b":0,"lv":[{"l":1,"q":[],"r":[{"id":"5d388e97081959000a123acf-1-0","i":["5449016a4bdc2d6f028b456f"],"c":25000,"r":0},{"id":"5d388e97081959000a123acf-1-1","i":["57347b8b24597737dd42e192"],"c":2,"r":0}]},{"l":2,"q":[["5d473c1e081959000e530190",1]],"r":[{"id":"5d388e97081959000a123acf-2-0","i":["5449016a4bdc2d6f028b456f"],"c":50000,"r":0},{"id":"5d388e97081959000a123acf-2-4","i":["5e2af2bc86f7746d3f3c33fc"],"c":2,"r":0},{"id":"5d388e97081959000a123acf-2-5","i":["590a373286f774287540368b"],"c":5,"r":0},{"id":"5d388e97081959000a123acf-2-6","i":["56742c284bdc2d98058b456d"],"c":5,"r":0}]},{"l":3,"q":[["5d3b396e33c48f02b81cd9f3",2],["5d484fda654e7600681d9315",2]],"r":[{"id":"5d388e97081959000a123acf-3-0","i":["5d1c774f86f7746d6620f8db"],"c":10,"r":0},{"id":"5d388e97081959000a123acf-3-1","i":["5c06779c86f77426e00dd782"],"c":10,"r":0},{"id":"5d388e97081959000a123acf-3-6","i":["5d1b313086f77425227d1678"],"c":4,"r":1},{"id":"5d388e97081959000a123acf-3-7","i":["619cbf476b8a1b37a54eebf8"],"c":2,"r":1}]}]},{"id":"5d3b396e33c48f02b81cd9f3","n":"発電機","e":"generator","s":0,"b":0,"lv":[{"l":1,"q":[["5d484fb3654e7600681d9314",1]],"r":[{"id":"5d3b396e33c48f02b81cd9f3-1-0","i":["5449016a4bdc2d6f028b456f"],"c":100000,"r":0},{"id":"5d3b396e33c48f02b81cd9f3-1-2","i":["590a3c0a86f774385a33c450"],"c":1,"r":0}]},{"l":2,"q":[["5d484fb3654e7600681d9314",1],["5d473c1e081959000e530190",1]],"r":[{"id":"5d3b396e33c48f02b81cd9f3-2-2","i":["5d1b313086f77425227d1678"],"c":10,"r":0},{"id":"5d3b396e33c48f02b81cd9f3-2-3","i":["5d1b2fa286f77425227d1674"],"c":1,"r":0},{"id":"5d3b396e33c48f02b81cd9f3-2-4","i":["5c06779c86f77426e00dd782"],"c":15,"r":0},{"id":"5d3b396e33c48f02b81cd9f3-2-6","i":["619cbfeb6b8a1b37a54eebfa"],"c":1,"r":0}]},{"l":3,"q":[["5d484fb3654e7600681d9314",3],["5d473c1e081959000e530190",3]],"r":[{"id":"5d3b396e33c48f02b81cd9f3-3-2","i":["5d1b313086f77425227d1678"],"c":12,"r":0},{"id":"5d3b396e33c48f02b81cd9f3-3-3","i":["5d1b2fa286f77425227d1674"],"c":3,"r":1},{"id":"5d3b396e33c48f02b81cd9f3-3-4","i":["590a3c0a86f774385a33c450"],"c":16,"r":0},{"id":"5d3b396e33c48f02b81cd9f3-3-5","i":["57347c2e24597744902c94a1"],"c":5,"r":1},{"id":"5d3b396e33c48f02b81cd9f3-3-7","i":["61bf7b6302b3924be92fa8c3"],"c":10,"r":0}]}]},{"id":"5d473c1e081959000e530190","n":"通気口","e":"vents","s":0,"b":0,"lv":[{"l":1,"q":[],"r":[{"id":"5d473c1e081959000e530190-1-0","i":["5449016a4bdc2d6f028b456f"],"c":25000,"r":0}]},{"l":2,"q":[],"r":[{"id":"5d473c1e081959000e530190-2-0","i":["5d1b2fa286f77425227d1674"],"c":1,"r":0},{"id":"5d473c1e081959000e530190-2-1","i":["5733279d245977289b77ec24"],"c":1,"r":0},{"id":"5d473c1e081959000e530190-2-3","i":["5734779624597737e04bf329"],"c":5,"r":0},{"id":"5d473c1e081959000e530190-2-4","i":["61bf7b6302b3924be92fa8c3"],"c":5,"r":0}]},{"l":3,"q":[["5d3b396e33c48f02b81cd9f3",1]],"r":[{"id":"5d473c1e081959000e530190-3-1","i":["5d1b2fa286f77425227d1674"],"c":4,"r":1},{"id":"5d473c1e081959000e530190-3-2","i":["5c06779c86f77426e00dd782"],"c":14,"r":0},{"id":"5d473c1e081959000e530190-3-3","i":["590a3b0486f7743954552bdb"],"c":5,"r":0},{"id":"5d473c1e081959000e530190-3-4","i":["5733279d245977289b77ec24"],"c":4,"r":1},{"id":"5d473c1e081959000e530190-3-7","i":["61bf7b6302b3924be92fa8c3"],"c":10,"r":0}]}]},{"id":"5d484fb3654e7600681d9314","n":"セキュリティ","e":"security","s":0,"b":0,"lv":[{"l":1,"q":[],"r":[{"id":"5d484fb3654e7600681d9314-1-0","i":["5449016a4bdc2d6f028b456f"],"c":20000,"r":0},{"id":"5d484fb3654e7600681d9314-1-1","i":["590c2c9c86f774245b1f03f2"],"c":1,"r":0}]},{"l":2,"q":[["5d494a205b56502f18c98a06",1]],"r":[{"id":"5d484fb3654e7600681d9314-2-2","i":["5449016a4bdc2d6f028b456f"],"c":45000,"r":0},{"id":"5d484fb3654e7600681d9314-2-4","i":["5af04b6486f774195a3ebb49"],"c":1,"r":0},{"id":"5d484fb3654e7600681d9314-2-5","i":["590c5bbd86f774785762df04"],"c":2,"r":0},{"id":"5d484fb3654e7600681d9314-2-6","i":["60391b0fb847c71012789415"],"c":2,"r":0}]},{"l":3,"q":[["5d494a205b56502f18c98a06",3]],"r":[{"id":"5d484fb3654e7600681d9314-3-1","i":["5d1b304286f774253763a528"],"c":2,"r":1},{"id":"5d484fb3654e7600681d9314-3-2","i":["5c06779c86f77426e00dd782"],"c":10,"r":0},{"id":"5d484fb3654e7600681d9314-3-3","i":["5d1b2ffd86f77425243e8d17"],"c":8,"r":0},{"id":"5d484fb3654e7600681d9314-3-4","i":["590c392f86f77444754deb29"],"c":1,"r":1}]}]},{"id":"5d484fba654e7600691aadf7","n":"洗面所","e":"lavatory","s":0,"b":0,"lv":[{"l":1,"q":[],"r":[{"id":"5d484fba654e7600691aadf7-1-0","i":["5449016a4bdc2d6f028b456f"],"c":2000,"r":0},{"id":"5d484fba654e7600691aadf7-1-1","i":["5c13cef886f774072e618e82"],"c":1,"r":0},{"id":"5d484fba654e7600691aadf7-1-2","i":["57347c93245977448d35f6e3"],"c":1,"r":0},{"id":"5d484fba654e7600691aadf7-1-3","i":["5c13cd2486f774072c757944"],"c":1,"r":0},{"id":"5d484fba654e7600691aadf7-1-4","i":["62a0a098de7ac8199358053b"],"c":1,"r":0}]},{"l":2,"q":[["5d484fc8654e760065037abf",1],["5d473c1e081959000e530190",1]],"r":[{"id":"5d484fba654e7600691aadf7-2-0","i":["59e35cbb86f7741778269d83"],"c":6,"r":0},{"id":"5d484fba654e7600691aadf7-2-1","i":["59e35ef086f7741777737012"],"c":6,"r":0},{"id":"5d484fba654e7600691aadf7-2-2","i":["59e35de086f7741778269d84"],"c":1,"r":0},{"id":"5d484fba654e7600691aadf7-2-6","i":["5e2af29386f7746d4159f077"],"c":3,"r":0},{"id":"5d484fba654e7600691aadf7-2-7","i":["61bf83814088ec1a363d7097"],"c":2,"r":0}]},{"l":3,"q":[["5d473c1e081959000e530190",2],["5d484fc8654e760065037abf",2]],"r":[{"id":"5d484fba654e7600691aadf7-3-0","i":["59e35cbb86f7741778269d83"],"c":10,"r":0},{"id":"5d484fba654e7600691aadf7-3-1","i":["5d1b327086f7742525194449"],"c":2,"r":1},{"id":"5d484fba654e7600691aadf7-3-2","i":["590c2e1186f77425357b6124"],"c":1,"r":1},{"id":"5d484fba654e7600691aadf7-3-5","i":["590c346786f77423e50ed342"],"c":6,"r":0}]}]},{"id":"5d484fc8654e760065037abf","n":"集水器","e":"water-collector","s":0,"b":0,"lv":[{"l":1,"q":[],"r":[{"id":"5d484fc8654e760065037abf-1-0","i":["59e35cbb86f7741778269d83"],"c":4,"r":0},{"id":"5d484fc8654e760065037abf-1-1","i":["57347c5b245977448d35f6e1"],"c":5,"r":0},{"id":"5d484fc8654e760065037abf-1-2","i":["57347c77245977448d35f6e2"],"c":5,"r":0},{"id":"5d484fc8654e760065037abf-1-3","i":["57347c1124597737fb1379e3"],"c":3,"r":0}]},{"l":2,"q":[["5d484fda654e7600681d9315",1]],"r":[{"id":"5d484fc8654e760065037abf-2-0","i":["59e35cbb86f7741778269d83"],"c":6,"r":0},{"id":"5d484fc8654e760065037abf-2-1","i":["5d1b2fa286f77425227d1674"],"c":2,"r":0},{"id":"5d484fc8654e760065037abf-2-2","i":["590c2e1186f77425357b6124"],"c":2,"r":0},{"id":"5d484fc8654e760065037abf-2-6","i":["5e2af29386f7746d4159f077"],"c":5,"r":0}]},{"l":3,"q":[["5d3b396e33c48f02b81cd9f3",3],["5d388e97081959000a123acf",2]],"r":[{"id":"5d484fc8654e760065037abf-3-0","i":["5449016a4bdc2d6f028b456f"],"c":20000,"r":0},{"id":"5d484fc8654e760065037abf-3-2","i":["5af04b6486f774195a3ebb49"],"c":2,"r":1},{"id":"5d484fc8654e760065037abf-3-3","i":["590c35a486f774273531c822"],"c":10,"r":0},{"id":"5d484fc8654e760065037abf-3-6","i":["60391afc25aff57af81f7085"],"c":1,"r":1}]}]},{"id":"5d484fcd654e7668ec2ec322","n":"医療ステーション","e":"medstation","s":0,"b":0,"lv":[{"l":1,"q":[],"r":[{"id":"5d484fcd654e7668ec2ec322-1-0","i":["5449016a4bdc2d6f028b456f"],"c":50000,"r":0},{"id":"5d484fcd654e7668ec2ec322-1-1","i":["5d1b3f2d86f774253763b735"],"c":1,"r":0},{"id":"5d484fcd654e7668ec2ec322-1-2","i":["5d1b3a5d86f774252167ba22"],"c":1,"r":0},{"id":"5d484fcd654e7668ec2ec322-1-3","i":["544fb25a4bdc2dfb738b4567"],"c":2,"r":0},{"id":"5d484fcd654e7668ec2ec322-1-4","i":["62a0a043cf4a99369e2624a5"],"c":1,"r":0}]},{"l":2,"q":[["5d3b396e33c48f02b81cd9f3",1]],"r":[{"id":"5d484fcd654e7668ec2ec322-2-1","i":["5449016a4bdc2d6f028b456f"],"c":150000,"r":0},{"id":"5d484fcd654e7668ec2ec322-2-3","i":["5b4335ba86f7744d2837a264"],"c":2,"r":0},{"id":"5d484fcd654e7668ec2ec322-2-4","i":["59e3606886f77417674759a5"],"c":6,"r":0},{"id":"5d484fcd654e7668ec2ec322-2-6","i":["5e831507ea0a7c419c2f9bd9"],"c":10,"r":0},{"id":"5d484fcd654e7668ec2ec322-2-7","i":["619cc01e0a7c3a1a2731940c"],"c":3,"r":0}]},{"l":3,"q":[["5d3b396e33c48f02b81cd9f3",2],["5d484fba654e7600691aadf7",2]],"r":[{"id":"5d484fcd654e7668ec2ec322-3-0","i":["5449016a4bdc2d6f028b456f"],"c":500000,"r":0},{"id":"5d484fcd654e7668ec2ec322-3-3","i":["59e3606886f77417674759a5"],"c":10,"r":0},{"id":"5d484fcd654e7668ec2ec322-3-4","i":["5c0530ee86f774697952d952"],"c":1,"r":0},{"id":"5d484fcd654e7668ec2ec322-3-7","i":["5af0534a86f7743b6f354284"],"c":1,"r":1}]}]},{"id":"5d484fd1654e76006732bf2e","n":"キッチン","e":"nutrition-unit","s":0,"b":0,"lv":[{"l":1,"q":[["5d3b396e33c48f02b81cd9f3",1]],"r":[{"id":"5d484fd1654e76006732bf2e-1-1","i":["5449016a4bdc2d6f028b456f"],"c":25000,"r":0},{"id":"5d484fd1654e76006732bf2e-1-2","i":["5d1b313086f77425227d1678"],"c":2,"r":0},{"id":"5d484fd1654e76006732bf2e-1-3","i":["59e36c6f86f774176c10a2a7"],"c":1,"r":0},{"id":"5d484fd1654e76006732bf2e-1-4","i":["62a09ee4cf4a99369e262453"],"c":1,"r":0}]},{"l":2,"q":[["5d484fba654e7600691aadf7",2]],"r":[{"id":"5d484fd1654e76006732bf2e-2-1","i":["590c311186f77424d1667482"],"c":4,"r":0},{"id":"5d484fd1654e76006732bf2e-2-2","i":["59e35cbb86f7741778269d83"],"c":4,"r":0},{"id":"5d484fd1654e76006732bf2e-2-3","i":["59faf98186f774067b6be103"],"c":2,"r":0},{"id":"5d484fd1654e76006732bf2e-2-5","i":["5d1b313086f77425227d1678"],"c":3,"r":0}]},{"l":3,"q":[["5d3b396e33c48f02b81cd9f3",2],["5d484fba654e7600691aadf7",2],["5d484fc0654e76006657e0ab",2]],"r":[{"id":"5d484fd1654e76006732bf2e-3-3","i":["5449016a4bdc2d6f028b456f"],"c":125000,"r":0},{"id":"5d484fd1654e76006732bf2e-3-6","i":["5af0484c86f7740f02001f7f"],"c":5,"r":0},{"id":"5d484fd1654e76006732bf2e-3-7","i":["59e35abd86f7741778269d82"],"c":5,"r":0},{"id":"5d484fd1654e76006732bf2e-3-8","i":["5e2af00086f7746d3f3c33f7"],"c":2,"r":1}]}]},{"id":"5d484fd6654e76051d3cc791","n":"休憩スペース","e":"rest-space","s":0,"b":0,"lv":[{"l":1,"q":[["5d473c1e081959000e530190",1]],"r":[{"id":"5d484fd6654e76051d3cc791-1-1","i":["5449016a4bdc2d6f028b456f"],"c":10000,"r":0},{"id":"5d484fd6654e76051d3cc791-1-2","i":["57347c1124597737fb1379e3"],"c":1,"r":0},{"id":"5d484fd6654e76051d3cc791-1-3","i":["57347b8b24597737dd42e192"],"c":1,"r":0}]},{"l":2,"q":[["5d3b396e33c48f02b81cd9f3",1]],"r":[{"id":"5d484fd6654e76051d3cc791-2-1","i":["5449016a4bdc2d6f028b456f"],"c":75000,"r":0},{"id":"5d484fd6654e76051d3cc791-2-3","i":["5734781f24597737e04bf32a"],"c":1,"r":0},{"id":"5d484fd6654e76051d3cc791-2-4","i":["590a391c86f774385a33c404"],"c":1,"r":0},{"id":"5d484fd6654e76051d3cc791-2-5","i":["590a3cd386f77436f20848cb"],"c":5,"r":0}]},{"l":3,"q":[],"r":[{"id":"5d484fd6654e76051d3cc791-3-0","i":["59e36c6f86f774176c10a2a7"],"c":5,"r":0},{"id":"5d484fd6654e76051d3cc791-3-1","i":["5c06782b86f77426df5407d2"],"c":5,"r":0},{"id":"5d484fd6654e76051d3cc791-3-2","i":["5c06779c86f77426e00dd782"],"c":10,"r":0},{"id":"5d484fd6654e76051d3cc791-3-3","i":["5e2aedd986f7746d404f3aa4"],"c":4,"r":0}]}]},{"id":"5d484fda654e7600681d9315","n":"ワークベンチ","e":"workbench","s":0,"b":0,"lv":[{"l":1,"q":[],"r":[{"id":"5d484fda654e7600681d9315-1-0","i":["57347c77245977448d35f6e2"],"c":2,"r":0},{"id":"5d484fda654e7600681d9315-1-1","i":["57347c5b245977448d35f6e1"],"c":2,"r":0},{"id":"5d484fda654e7600681d9315-1-2","i":["544fb5454bdc2df8738b456a"],"c":1,"r":0}]},{"l":2,"q":[["5d494a205b56502f18c98a06",1]],"r":[{"id":"5d484fda654e7600681d9315-2-1","i":["590c2e1186f77425357b6124"],"c":3,"r":0},{"id":"5d484fda654e7600681d9315-2-2","i":["59e35de086f7741778269d84"],"c":2,"r":0},{"id":"5d484fda654e7600681d9315-2-3","i":["57347c5b245977448d35f6e1"],"c":10,"r":0},{"id":"5d484fda654e7600681d9315-2-5","i":["5d1c819a86f774771b0acd6c"],"c":3,"r":0},{"id":"5d484fda654e7600681d9315-2-6","i":["62a0a0bb621468534a797ad5"],"c":1,"r":0}]},{"l":3,"q":[["5d3b396e33c48f02b81cd9f3",2],["5d484fc0654e76006657e0ab",2]],"r":[{"id":"5d484fda654e7600681d9315-3-2","i":["5449016a4bdc2d6f028b456f"],"c":395000,"r":0},{"id":"5d484fda654e7600681d9315-3-4","i":["5af04b6486f774195a3ebb49"],"c":2,"r":1},{"id":"5d484fda654e7600681d9315-3-5","i":["5bc9b355d4351e6d1509862a"],"c":1,"r":1},{"id":"5d484fda654e7600681d9315-3-6","i":["60391a8b3364dc22b04d0ce5"],"c":5,"r":0}]}]},{"id":"5d484fdf654e7600691aadf8","n":"インテリジェンスセンター","e":"intelligence-center","s":0,"b":0,"lv":[{"l":1,"q":[["5d484fb3654e7600681d9314",1],["5d473c1e081959000e530190",1],["5d3b396e33c48f02b81cd9f3",1],["5d484fda654e7600681d9315",1]],"r":[{"id":"5d484fdf654e7600691aadf8-1-2","i":["5c12613b86f7743bbe2c3f76"],"c":1,"r":0},{"id":"5d484fdf654e7600691aadf8-1-3","i":["62a0a124de7ac81993580542"],"c":1,"r":0},{"id":"5d484fdf654e7600691aadf8-1-4","i":["574eb85c245977648157eec3"],"c":1,"r":0},{"id":"5d484fdf654e7600691aadf8-1-7","i":["5d1b304286f774253763a528"],"c":1,"r":0},{"id":"5d484fdf654e7600691aadf8-1-8","i":["59e36c6f86f774176c10a2a7"],"c":1,"r":0}]},{"l":2,"q":[["5d484fb3654e7600681d9314",2],["5d484fcd654e7668ec2ec322",2],["5d484fd1654e76006732bf2e",2]],"r":[{"id":"5d484fdf654e7600691aadf8-2-0","i":["5c12613b86f7743bbe2c3f76"],"c":3,"r":0},{"id":"5d484fdf654e7600691aadf8-2-1","i":["590c621186f774138d11ea29"],"c":3,"r":0},{"id":"5d484fdf654e7600691aadf8-2-2","i":["59e36c6f86f774176c10a2a7"],"c":7,"r":0},{"id":"5d484fdf654e7600691aadf8-2-3","i":["590a386e86f77429692b27ab"],"c":8,"r":0}]},{"l":3,"q":[["5d484fda654e7600681d9315",3],["5d3b396e33c48f02b81cd9f3",3]],"r":[{"id":"5d484fdf654e7600691aadf8-3-0","i":["5c052f6886f7746b1e3db148"],"c":2,"r":1},{"id":"5d484fdf654e7600691aadf8-3-1","i":["5c05300686f7746dce784e5d"],"c":2,"r":0},{"id":"5d484fdf654e7600691aadf8-3-2","i":["62a0a16d0b9d3c46de5b6e97"],"c":8,"r":0},{"id":"5d484fdf654e7600691aadf8-3-3","i":["5d0375ff86f774186372f685"],"c":8,"r":0},{"id":"5d484fdf654e7600691aadf8-3-7","i":["61bf7c024770ee6f9c6b8b53"],"c":2,"r":0},{"id":"5d484fdf654e7600691aadf8-3-8","i":["6389c7f115805221fb410466"],"c":1,"r":0}]}]},{"id":"5d484fe3654e76006657e0ac","n":"射撃場","e":"shooting-range","s":0,"b":0,"lv":[{"l":1,"q":[["5d494a205b56502f18c98a06",1]],"r":[{"id":"5d484fe3654e76006657e0ac-1-1","i":["57347c77245977448d35f6e2"],"c":1,"r":0},{"id":"5d484fe3654e76006657e0ac-1-2","i":["57347c5b245977448d35f6e1"],"c":1,"r":0},{"id":"5d484fe3654e76006657e0ac-1-3","i":["61bf7b6302b3924be92fa8c3"],"c":1,"r":0},{"id":"5d484fe3654e76006657e0ac-1-4","i":["5449016a4bdc2d6f028b456f"],"c":20000,"r":0}]},{"l":2,"q":[["5d494a205b56502f18c98a06",3],["5d484fda654e7600681d9315",2]],"r":[{"id":"5d484fe3654e76006657e0ac-2-2","i":["590c2e1186f77425357b6124"],"c":1,"r":1},{"id":"5d484fe3654e76006657e0ac-2-3","i":["61bf7b6302b3924be92fa8c3"],"c":8,"r":0},{"id":"5d484fe3654e76006657e0ac-2-4","i":["590c2c9c86f774245b1f03f2"],"c":1,"r":1},{"id":"5d484fe3654e76006657e0ac-2-5","i":["5c06779c86f77426e00dd782"],"c":6,"r":0},{"id":"5d484fe3654e76006657e0ac-2-6","i":["59e35ef086f7741777737012"],"c":3,"r":0},{"id":"5d484fe3654e76006657e0ac-2-7","i":["5e2af22086f7746d3f3c33fa"],"c":3,"r":0},{"id":"5d484fe3654e76006657e0ac-2-8","i":["5d1b2fa286f77425227d1674"],"c":3,"r":1},{"id":"5d484fe3654e76006657e0ac-2-9","i":["590a3cd386f77436f20848cb"],"c":6,"r":0},{"id":"5d484fe3654e76006657e0ac-2-10","i":["5b4391a586f7745321235ab2"],"c":3,"r":0},{"id":"5d484fe3654e76006657e0ac-2-11","i":["59e35de086f7741778269d84"],"c":1,"r":1}]},{"l":3,"q":[],"r":[{"id":"5d484fe3654e76006657e0ac-3-0","i":["62a0a0bb621468534a797ad5"],"c":1,"r":1},{"id":"5d484fe3654e76006657e0ac-3-1","i":["5c06779c86f77426e00dd782"],"c":10,"r":0},{"id":"5d484fe3654e76006657e0ac-3-2","i":["590a3b0486f7743954552bdb"],"c":5,"r":0},{"id":"5d484fe3654e76006657e0ac-3-3","i":["61bf7b6302b3924be92fa8c3"],"c":5,"r":0},{"id":"5d484fe3654e76006657e0ac-3-4","i":["5c06782b86f77426df5407d2"],"c":5,"r":0},{"id":"5d484fe3654e76006657e0ac-3-5","i":["5d1b313086f77425227d1678"],"c":5,"r":0},{"id":"5d484fe3654e76006657e0ac-3-6","i":["59e36c6f86f774176c10a2a7"],"c":5,"r":0},{"id":"5d484fe3654e76006657e0ac-3-7","i":["544fb5454bdc2df8738b456a"],"c":1,"r":0},{"id":"5d484fe3654e76006657e0ac-3-8","i":["590c639286f774151567fa95"],"c":1,"r":1}]}]},{"id":"5d494a0e5b56502f18c98a02","n":"本棚","e":"library","s":0,"b":0,"lv":[{"l":1,"q":[["5d484fd6654e76051d3cc791",3]],"r":[{"id":"5d494a0e5b56502f18c98a02-1-1","i":["5449016a4bdc2d6f028b456f"],"c":400000,"r":0},{"id":"5d494a0e5b56502f18c98a02-1-3","i":["573478bc24597738002c6175"],"c":1,"r":1},{"id":"5d494a0e5b56502f18c98a02-1-4","i":["573474f924597738002c6174"],"c":2,"r":1},{"id":"5d494a0e5b56502f18c98a02-1-5","i":["590c639286f774151567fa95"],"c":8,"r":0},{"id":"5d494a0e5b56502f18c98a02-1-6","i":["590c645c86f77412b01304d9"],"c":5,"r":0},{"id":"5d494a0e5b56502f18c98a02-1-7","i":["590c651286f7741e566b6461"],"c":5,"r":0},{"id":"5d494a0e5b56502f18c98a02-1-8","i":["62a09e73af34e73a266d932a"],"c":1,"r":1}]}]},{"id":"5d494a175b56502f18c98a04","n":"SCAV ケース","e":"scav-case","s":0,"b":0,"lv":[{"l":1,"q":[["5d484fdf654e7600691aadf8",2]],"r":[{"id":"5d494a175b56502f18c98a04-1-1","i":["59e3639286f7741777737013"],"c":3,"r":1},{"id":"5d494a175b56502f18c98a04-1-2","i":["5d235a5986f77443f6329bc6"],"c":6,"r":1},{"id":"5d494a175b56502f18c98a04-1-3","i":["5734758f24597738025ee253"],"c":8,"r":1},{"id":"5d494a175b56502f18c98a04-1-4","i":["59faf7ca86f7740dbe19f6c2"],"c":4,"r":1},{"id":"5d494a175b56502f18c98a04-1-5","i":["5d1b376e86f774252519444e"],"c":3,"r":1},{"id":"5d494a175b56502f18c98a04-1-6","i":["5b7c710788a4506dec015957"],"c":1,"r":0},{"id":"5d494a175b56502f18c98a04-1-7","i":["5bc9bc53d4351e00367fbcee"],"c":1,"r":1}]}]},{"id":"5d494a205b56502f18c98a06","n":"照明","e":"illumination","s":0,"b":0,"lv":[{"l":1,"q":[],"r":[{"id":"5d494a205b56502f18c98a06-1-0","i":["5449016a4bdc2d6f028b456f"],"c":10000,"r":0},{"id":"5d494a205b56502f18c98a06-1-1","i":["56742c284bdc2d98058b456d"],"c":1,"r":0}]},{"l":2,"q":[["5d3b396e33c48f02b81cd9f3",1]],"r":[{"id":"5d494a205b56502f18c98a06-2-0","i":["5d1b392c86f77425243e98fe"],"c":14,"r":0},{"id":"5d494a205b56502f18c98a06-2-1","i":["5c06779c86f77426e00dd782"],"c":10,"r":0}]},{"l":3,"q":[["5d3b396e33c48f02b81cd9f3",2],["5d484fda654e7600681d9315",1]],"r":[{"id":"5d494a205b56502f18c98a06-3-3","i":["5449016a4bdc2d6f028b456f"],"c":50000,"r":0},{"id":"5d494a205b56502f18c98a06-3-4","i":["5c06782b86f77426df5407d2"],"c":7,"r":1},{"id":"5d494a205b56502f18c98a06-3-5","i":["5c06779c86f77426e00dd782"],"c":12,"r":0},{"id":"5d494a205b56502f18c98a06-3-6","i":["590a3cd386f77436f20848cb"],"c":12,"r":0}]}]},{"id":"5d494a295b56502f18c98a08","n":"コレクション","e":"hall-of-fame","s":0,"b":0,"lv":[{"l":1,"q":[["637b39f02e873739ec490215",6],["5d494a205b56502f18c98a06",2]],"r":[{"id":"5d494a295b56502f18c98a08-1-2","i":["5d1b31ce86f7742523398394"],"c":1,"r":1},{"id":"5d494a295b56502f18c98a08-1-3","i":["5e2af47786f7746d404f3aaa"],"c":5,"r":0},{"id":"5d494a295b56502f18c98a08-1-4","i":["59e3658a86f7741776641ac4"],"c":1,"r":1},{"id":"5d494a295b56502f18c98a08-1-5","i":["5d1b392c86f77425243e98fe"],"c":5,"r":0},{"id":"5d494a295b56502f18c98a08-1-6","i":["590c31c586f774245e3141b2"],"c":5,"r":0},{"id":"5d494a295b56502f18c98a08-1-7","i":["5734795124597738002c6176"],"c":5,"r":0}]},{"l":2,"q":[],"r":[{"id":"5d494a295b56502f18c98a08-2-0","i":["590c639286f774151567fa95"],"c":1,"r":1},{"id":"5d494a295b56502f18c98a08-2-1","i":["5af04b6486f774195a3ebb49"],"c":1,"r":1},{"id":"5d494a295b56502f18c98a08-2-2","i":["590c2e1186f77425357b6124"],"c":1,"r":1},{"id":"5d494a295b56502f18c98a08-2-3","i":["5bc9bc53d4351e00367fbcee"],"c":1,"r":1},{"id":"5d494a295b56502f18c98a08-2-4","i":["590a3cd386f77436f20848cb"],"c":10,"r":0},{"id":"5d494a295b56502f18c98a08-2-5","i":["59e35ef086f7741777737012"],"c":6,"r":0},{"id":"5d494a295b56502f18c98a08-2-6","i":["57347c1124597737fb1379e3"],"c":3,"r":0},{"id":"5d494a295b56502f18c98a08-2-7","i":["590c346786f77423e50ed342"],"c":5,"r":0},{"id":"5d494a295b56502f18c98a08-2-8","i":["5e2af22086f7746d3f3c33fa"],"c":2,"r":0}]},{"l":3,"q":[],"r":[{"id":"5d494a295b56502f18c98a08-3-0","i":["62a0a0bb621468534a797ad5"],"c":1,"r":1},{"id":"5d494a295b56502f18c98a08-3-1","i":["59e35de086f7741778269d84"],"c":1,"r":1},{"id":"5d494a295b56502f18c98a08-3-2","i":["59e3639286f7741777737013"],"c":1,"r":1},{"id":"5d494a295b56502f18c98a08-3-3","i":["590a3cd386f77436f20848cb"],"c":15,"r":0},{"id":"5d494a295b56502f18c98a08-3-4","i":["5e2af29386f7746d4159f077"],"c":3,"r":1},{"id":"5d494a295b56502f18c98a08-3-5","i":["57347cd0245977445a2d6ff1"],"c":6,"r":0},{"id":"5d494a295b56502f18c98a08-3-6","i":["61bf7b6302b3924be92fa8c3"],"c":15,"r":0},{"id":"5d494a295b56502f18c98a08-3-7","i":["59e36c6f86f774176c10a2a7"],"c":5,"r":0}]}]},{"id":"5d494a315b56502f18c98a0a","n":"フィルターユニット","e":"air-filtering-unit","s":0,"b":0,"lv":[{"l":1,"q":[["5d3b396e33c48f02b81cd9f3",3],["5d473c1e081959000e530190",3]],"r":[{"id":"5d494a315b56502f18c98a0a-1-2","i":["5696686a4bdc2da3298b456a"],"c":25000,"r":0},{"id":"5d494a315b56502f18c98a0a-1-3","i":["5d0378d486f77420421a5ff4"],"c":5,"r":0},{"id":"5d494a315b56502f18c98a0a-1-4","i":["590c595c86f7747884343ad7"],"c":5,"r":1},{"id":"5d494a315b56502f18c98a0a-1-5","i":["619cbf476b8a1b37a54eebf8"],"c":10,"r":0}]}]},{"id":"5d494a385b56502f18c98a0c","n":"ソーラーパネル","e":"solar-power","s":0,"b":0,"lv":[{"l":1,"q":[["5d3b396e33c48f02b81cd9f3",3],["5d484fda654e7600681d9315",3]],"r":[{"id":"5d494a385b56502f18c98a0c-1-2","i":["569668774bdc2da2298b4568"],"c":25000,"r":0},{"id":"5d494a385b56502f18c98a0c-1-3","i":["5d0375ff86f774186372f685"],"c":10,"r":0},{"id":"5d494a385b56502f18c98a0c-1-4","i":["5d03775b86f774203e7e0c4b"],"c":6,"r":0},{"id":"5d494a385b56502f18c98a0c-1-5","i":["5d0378d486f77420421a5ff4"],"c":10,"r":0},{"id":"5d494a385b56502f18c98a0c-1-6","i":["5d1b304286f774253763a528"],"c":3,"r":1},{"id":"5d494a385b56502f18c98a0c-1-7","i":["6389c85357baa773a825b356"],"c":1,"r":0}]}]},{"id":"5d494a3f5b56502f18c98a0e","n":"醸造器","e":"booze-generator","s":0,"b":0,"lv":[{"l":1,"q":[["5d484fc8654e760065037abf",3],["5d484fd1654e76006732bf2e",3]],"r":[{"id":"5d494a3f5b56502f18c98a0e-1-2","i":["5d1b39a386f774252339976f"],"c":10,"r":0},{"id":"5d494a3f5b56502f18c98a0e-1-3","i":["5d1b32c186f774252167a530"],"c":2,"r":1},{"id":"5d494a3f5b56502f18c98a0e-1-4","i":["5d1b327086f7742525194449"],"c":2,"r":1},{"id":"5d494a3f5b56502f18c98a0e-1-5","i":["59e35cbb86f7741778269d83"],"c":10,"r":0},{"id":"5d494a3f5b56502f18c98a0e-1-6","i":["619cbfccbedcde2f5b3f7bdd"],"c":1,"r":1},{"id":"5d494a3f5b56502f18c98a0e-1-7","i":["5d1c774f86f7746d6620f8db"],"c":5,"r":0},{"id":"5d494a3f5b56502f18c98a0e-1-8","i":["61bf7b6302b3924be92fa8c3"],"c":5,"r":0}]}]},{"id":"5d494a445b56502f18c98a10","n":"ビットコインファーム","e":"bitcoin-farm","s":0,"b":0,"lv":[{"l":1,"q":[["5d484fdf654e7600691aadf8",2]],"r":[{"id":"5d494a445b56502f18c98a10-1-1","i":["5734779624597737e04bf329"],"c":15,"r":0},{"id":"5d494a445b56502f18c98a10-1-2","i":["57347c2e24597744902c94a1"],"c":10,"r":1},{"id":"5d494a445b56502f18c98a10-1-3","i":["59e36c6f86f774176c10a2a7"],"c":15,"r":0},{"id":"5d494a445b56502f18c98a10-1-4","i":["5c05300686f7746dce784e5d"],"c":2,"r":0},{"id":"5d494a445b56502f18c98a10-1-5","i":["57347cd0245977445a2d6ff1"],"c":10,"r":0}]},{"l":2,"q":[["5d3b396e33c48f02b81cd9f3",3]],"r":[{"id":"5d494a445b56502f18c98a10-2-2","i":["5734779624597737e04bf329"],"c":15,"r":0},{"id":"5d494a445b56502f18c98a10-2-3","i":["57347c2e24597744902c94a1"],"c":10,"r":0},{"id":"5d494a445b56502f18c98a10-2-4","i":["590a3b0486f7743954552bdb"],"c":15,"r":1},{"id":"5d494a445b56502f18c98a10-2-5","i":["5d1b313086f77425227d1678"],"c":10,"r":0},{"id":"5d494a445b56502f18c98a10-2-6","i":["5d0378d486f77420421a5ff4"],"c":5,"r":0}]},{"l":3,"q":[["5d494a385b56502f18c98a0c",1],["5d484fc8654e760065037abf",3]],"r":[{"id":"5d494a445b56502f18c98a10-3-3","i":["5734779624597737e04bf329"],"c":25,"r":1},{"id":"5d494a445b56502f18c98a10-3-4","i":["5d1b39a386f774252339976f"],"c":15,"r":0},{"id":"5d494a445b56502f18c98a10-3-5","i":["5d1b2fa286f77425227d1674"],"c":10,"r":0},{"id":"5d494a445b56502f18c98a10-3-6","i":["5d1b327086f7742525194449"],"c":10,"r":0},{"id":"5d494a445b56502f18c98a10-3-7","i":["5d03794386f77420415576f5"],"c":2,"r":0}]}]},{"id":"5df8a81f8f77747fcf5f5702","n":"クリスマスツリー","e":"christmas-tree","s":1,"b":0,"lv":[{"l":1,"q":[["5d3b396e33c48f02b81cd9f3",1]],"r":[{"id":"5df8a81f8f77747fcf5f5702-1-1","i":["5df8a77486f77412672a1e3f"],"c":1,"r":1},{"id":"5df8a81f8f77747fcf5f5702-1-2","i":["5df8a72c86f77412640e2e83"],"c":1,"r":1},{"id":"5df8a81f8f77747fcf5f5702-1-3","i":["5df8a6a186f77412640e2e80"],"c":1,"r":1}]}]},{"id":"6377a9b9a93bde8fa30eb79a","n":"ジム","e":"gym","s":0,"b":0,"lv":[{"l":1,"q":[["637b39f02e873739ec490215",6],["5d494a205b56502f18c98a06",2],["5d473c1e081959000e530190",2]],"r":[{"id":"6377a9b9a93bde8fa30eb79a-1-1","i":["590c2e1186f77425357b6124"],"c":1,"r":1},{"id":"6377a9b9a93bde8fa30eb79a-1-2","i":["59e35de086f7741778269d84"],"c":1,"r":1},{"id":"6377a9b9a93bde8fa30eb79a-1-3","i":["5d40419286f774318526545f"],"c":1,"r":1},{"id":"6377a9b9a93bde8fa30eb79a-1-4","i":["57347c77245977448d35f6e2"],"c":5,"r":0},{"id":"6377a9b9a93bde8fa30eb79a-1-5","i":["57347c5b245977448d35f6e1"],"c":5,"r":0},{"id":"6377a9b9a93bde8fa30eb79a-1-6","i":["590c5bbd86f774785762df04"],"c":1,"r":0},{"id":"6377a9b9a93bde8fa30eb79a-1-7","i":["5734795124597738002c6176"],"c":5,"r":0}]}]},{"id":"637b39f02e873739ec490215","n":"欠陥のある壁","e":"defective-wall","s":0,"b":0,"lv":[{"l":1,"q":[["5d484fcd654e7668ec2ec322",1],["5d484fc8654e760065037abf",1]],"r":[]},{"l":2,"q":[],"r":[]},{"l":3,"q":[],"r":[]},{"l":4,"q":[],"r":[{"id":"637b39f02e873739ec490215-4-0","i":["63a0b208f444d32d6f03ea1e"],"c":1,"r":0}]},{"l":5,"q":[],"r":[{"id":"637b39f02e873739ec490215-5-0","i":["5d40419286f774318526545f"],"c":1,"r":0},{"id":"637b39f02e873739ec490215-5-1","i":["590c2e1186f77425357b6124"],"c":1,"r":0}]},{"l":6,"q":[],"r":[{"id":"637b39f02e873739ec490215-6-0","i":["59e35cbb86f7741778269d83"],"c":2,"r":0},{"id":"637b39f02e873739ec490215-6-1","i":["57347c1124597737fb1379e3"],"c":1,"r":0},{"id":"637b39f02e873739ec490215-6-2","i":["590c2e1186f77425357b6124"],"c":1,"r":0},{"id":"637b39f02e873739ec490215-6-3","i":["5af04b6486f774195a3ebb49"],"c":1,"r":0},{"id":"637b39f02e873739ec490215-6-4","i":["61bf7b6302b3924be92fa8c3"],"c":5,"r":0},{"id":"637b39f02e873739ec490215-6-5","i":["590c346786f77423e50ed342"],"c":1,"r":0},{"id":"637b39f02e873739ec490215-6-6","i":["5c06779c86f77426e00dd782"],"c":2,"r":0},{"id":"637b39f02e873739ec490215-6-7","i":["5d1b392c86f77425243e98fe"],"c":2,"r":0}]}]},{"id":"63db64cbf9963741dc0d741f","n":"ウェポンラック","e":"weapon-rack","s":0,"b":0,"lv":[{"l":1,"q":[["5d494a205b56502f18c98a06",3],["5d484fc0654e76006657e0ab",2]],"r":[{"id":"63db64cbf9963741dc0d741f-1-0","i":["5d1b317c86f7742523398392"],"c":1,"r":1},{"id":"63db64cbf9963741dc0d741f-1-1","i":["5d40419286f774318526545f"],"c":1,"r":1},{"id":"63db64cbf9963741dc0d741f-1-2","i":["590a3cd386f77436f20848cb"],"c":5,"r":0},{"id":"63db64cbf9963741dc0d741f-1-3","i":["590c346786f77423e50ed342"],"c":5,"r":0},{"id":"63db64cbf9963741dc0d741f-1-4","i":["57347c5b245977448d35f6e1"],"c":15,"r":0},{"id":"63db64cbf9963741dc0d741f-1-5","i":["5734795124597738002c6176"],"c":5,"r":0},{"id":"63db64cbf9963741dc0d741f-1-6","i":["590c31c586f774245e3141b2"],"c":5,"r":0}]},{"l":2,"q":[["5d484fe3654e76006657e0ac",2],["5d484fda654e7600681d9315",2],["5d484fc0654e76006657e0ab",3]],"r":[{"id":"63db64cbf9963741dc0d741f-2-0","i":["59e35de086f7741778269d84"],"c":1,"r":1},{"id":"63db64cbf9963741dc0d741f-2-1","i":["62a0a0bb621468534a797ad5"],"c":1,"r":1},{"id":"63db64cbf9963741dc0d741f-2-2","i":["590a3cd386f77436f20848cb"],"c":10,"r":0},{"id":"63db64cbf9963741dc0d741f-2-3","i":["59e35ef086f7741777737012"],"c":10,"r":0},{"id":"63db64cbf9963741dc0d741f-2-4","i":["57347c1124597737fb1379e3"],"c":10,"r":0},{"id":"63db64cbf9963741dc0d741f-2-5","i":["5c06779c86f77426e00dd782"],"c":10,"r":0},{"id":"63db64cbf9963741dc0d741f-2-6","i":["61bf7b6302b3924be92fa8c3"],"c":10,"r":0},{"id":"63db64cbf9963741dc0d741f-2-7","i":["5d1c819a86f774771b0acd6c"],"c":5,"r":0},{"id":"63db64cbf9963741dc0d741f-2-8","i":["5e2af22086f7746d3f3c33fa"],"c":3,"r":0}]},{"l":3,"q":[["5d484fe3654e76006657e0ac",3],["5d484fda654e7600681d9315",3]],"r":[{"id":"63db64cbf9963741dc0d741f-3-0","i":["59e35de086f7741778269d84"],"c":1,"r":1},{"id":"63db64cbf9963741dc0d741f-3-1","i":["590a3cd386f77436f20848cb"],"c":15,"r":0},{"id":"63db64cbf9963741dc0d741f-3-2","i":["61bf7b6302b3924be92fa8c3"],"c":10,"r":0},{"id":"63db64cbf9963741dc0d741f-3-3","i":["5e2af29386f7746d4159f077"],"c":5,"r":1},{"id":"63db64cbf9963741dc0d741f-3-4","i":["5c06779c86f77426e00dd782"],"c":15,"r":0},{"id":"63db64cbf9963741dc0d741f-3-5","i":["590c35a486f774273531c822"],"c":5,"r":0},{"id":"63db64cbf9963741dc0d741f-3-6","i":["590c639286f774151567fa95"],"c":1,"r":1},{"id":"63db64cbf9963741dc0d741f-3-7","i":["5bc9b355d4351e6d1509862a"],"c":1,"r":1}]}]},{"id":"65e5bb1713227bb7690cea0a","n":"ギアラック","e":"gear-rack","s":0,"b":0,"lv":[{"l":1,"q":[["637b39f02e873739ec490215",6],["5d494a205b56502f18c98a06",2]],"r":[{"id":"65e5bb1713227bb7690cea0a-1-4","i":["544fb5454bdc2df8738b456a"],"c":1,"r":0},{"id":"65e5bb1713227bb7690cea0a-1-5","i":["5e2af47786f7746d404f3aaa"],"c":10,"r":0},{"id":"65e5bb1713227bb7690cea0a-1-6","i":["61bf83814088ec1a363d7097"],"c":1,"r":1},{"id":"65e5bb1713227bb7690cea0a-1-7","i":["590a3cd386f77436f20848cb"],"c":8,"r":0},{"id":"65e5bb1713227bb7690cea0a-1-8","i":["57347c5b245977448d35f6e1"],"c":15,"r":0},{"id":"65e5bb1713227bb7690cea0a-1-9","i":["62a0a098de7ac8199358053b"],"c":1,"r":1},{"id":"65e5bb1713227bb7690cea0a-1-10","i":["59e35de086f7741778269d84"],"c":1,"r":1},{"id":"65e5bb1713227bb7690cea0a-1-11","i":["5449016a4bdc2d6f028b456f"],"c":300000,"r":0}]},{"l":2,"q":[["5d494a295b56502f18c98a08",1]],"r":[{"id":"65e5bb1713227bb7690cea0a-2-2","i":["590c311186f77424d1667482"],"c":1,"r":1},{"id":"65e5bb1713227bb7690cea0a-2-3","i":["5e2af4d286f7746d4159f07a"],"c":10,"r":0},{"id":"65e5bb1713227bb7690cea0a-2-4","i":["590a3cd386f77436f20848cb"],"c":12,"r":0},{"id":"65e5bb1713227bb7690cea0a-2-5","i":["590c31c586f774245e3141b2"],"c":8,"r":0},{"id":"65e5bb1713227bb7690cea0a-2-6","i":["590c35a486f774273531c822"],"c":5,"r":0},{"id":"65e5bb1713227bb7690cea0a-2-7","i":["57347c1124597737fb1379e3"],"c":5,"r":0},{"id":"65e5bb1713227bb7690cea0a-2-8","i":["59e35de086f7741778269d84"],"c":1,"r":1},{"id":"65e5bb1713227bb7690cea0a-2-9","i":["5449016a4bdc2d6f028b456f"],"c":800000,"r":0}]},{"l":3,"q":[["5d494a295b56502f18c98a08",2]],"r":[{"id":"65e5bb1713227bb7690cea0a-3-2","i":["60391afc25aff57af81f7085"],"c":1,"r":1},{"id":"65e5bb1713227bb7690cea0a-3-3","i":["62a0a0bb621468534a797ad5"],"c":1,"r":1},{"id":"65e5bb1713227bb7690cea0a-3-4","i":["590a3cd386f77436f20848cb"],"c":15,"r":0},{"id":"65e5bb1713227bb7690cea0a-3-5","i":["5e2af29386f7746d4159f077"],"c":10,"r":0},{"id":"65e5bb1713227bb7690cea0a-3-6","i":["61bf7b6302b3924be92fa8c3"],"c":15,"r":0},{"id":"65e5bb1713227bb7690cea0a-3-7","i":["5e2af41e86f774755a234b67"],"c":10,"r":0},{"id":"65e5bb1713227bb7690cea0a-3-8","i":["591094e086f7747caa7bb2ef"],"c":1,"r":1},{"id":"65e5bb1713227bb7690cea0a-3-9","i":["5449016a4bdc2d6f028b456f"],"c":1200000,"r":0}]}]},{"id":"667298e75ea6b4493c08f266","n":"カルティストサークル","e":"cultist-circle","s":0,"b":0,"lv":[{"l":1,"q":[["5d484fb3654e7600681d9314",1]],"r":[{"id":"667298e75ea6b4493c08f266-1-0","i":["5b4391a586f7745321235ab2"],"c":1,"r":0},{"id":"667298e75ea6b4493c08f266-1-2","i":["590c2c9c86f774245b1f03f2"],"c":1,"r":1},{"id":"667298e75ea6b4493c08f266-1-3","i":["5e2af37686f774755a234b65"],"c":1,"r":1},{"id":"667298e75ea6b4493c08f266-1-4","i":["62a09ee4cf4a99369e262453"],"c":3,"r":1},{"id":"667298e75ea6b4493c08f266-1-5","i":["5d1b392c86f77425243e98fe"],"c":5,"r":1},{"id":"667298e75ea6b4493c08f266-1-6","i":["59e3596386f774176c10a2a2"],"c":1,"r":1}]}]}]}</script>
+<script>
+'use strict';
+const KEY = 'tarkov-hideout-v1', DATA_KEY = 'tarkov-hideout-data-v1';
+const $ = id => document.getElementById(id);
+
+/* ---------- ゲームデータ（tarkov.dev の公開データを必要な分だけに整形） ---------- */
+const API = 'https://json.tarkov.dev/';
+const MONEY = new Set(['5449016a4bdc2d6f028b456f', '5696686a4bdc2da3298b456a', '569668774bdc2da2298b4568']);
+
+async function fetchData() {
+  const get = async p => {
+    const r = await fetch(API + p);
+    if (!r.ok) throw new Error(p + ' ' + r.status);
+    return (await r.json()).data;
+  };
+  const [h, hj, ij, ie] = await Promise.all(['regular/hideout', 'regular/hideout_ja', 'regular/items_ja', 'regular/items_en'].map(get));
+  const items = {}, use = id => {
+    items[id] ??= [ij[id + ' Name'] || ie[id + ' Name'] || id, ij[id + ' ShortName'] || '', ie[id + ' Name'] || '', ie[id + ' ShortName'] || ''];
+    return id;
+  };
+  const hideout = Object.values(h).map(s => ({
+    id: s.id, n: hj[s.name] || s.normalizedName, e: s.normalizedName, s: s.normalizedName === 'christmas-tree' ? 1 : 0,
+    b: s.normalizedName === 'stash' ? 1 : 0,
+    lv: s.levels.map(l => ({
+      l: l.level, q: l.stationLevelRequirements.filter(q => q.station !== s.id).map(q => [q.station, q.level]),
+      r: l.itemRequirements.map(r => ({ id: r.id, i: [use(r.item)], c: r.count, r: r.attributes.foundInRaid ? 1 : 0 })),
+    })).sort((a, b) => a.l - b.l),
+  }));
+  if (hideout.length < 10) throw new Error('data incomplete');
+  return { at: new Date().toISOString(), items, hideout };
+}
+
+const seed = JSON.parse($('seed').textContent);
+let D;
+(() => {
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(DATA_KEY)); } catch {}
+  D = saved?.hideout && saved.at > seed.at ? saved : seed;
+})();
+
+/* ---------- 進み具合の保存 ---------- */
+const PROFILE = () => ({ stock: {}, skip: {}, built: {} });
+const DEFAULT = () => ({ mode: 'regular', range: 'all', foldLater: false, deduct: true, intro: true, profiles: { regular: PROFILE(), pve: PROFILE() } });
+function normalize(raw) {
+  if (!raw?.profiles) throw new Error('invalid');
+  const s = { ...DEFAULT(), ...raw };
+  if (s.mode !== 'pve') s.mode = 'regular';
+  if (s.range === 'next') s.foldLater = true; // 以前の「次に建てられる分だけ」は、後々の分をたたんだ状態に引き継ぐ
+  if (!RANGES.some(([v]) => v === s.range)) s.range = 'all';
+  s.profiles = { regular: { ...PROFILE(), ...raw.profiles.regular }, pve: { ...PROFILE(), ...raw.profiles.pve } };
+  return s;
+}
+const RANGES = [['all', 'すべてのレベル'], ['2', 'Lv.2 までの分'], ['1', 'Lv.1 の分だけ']];
+let S;
+function load() {
+  try { const raw = localStorage.getItem(KEY); return raw ? normalize(JSON.parse(raw)) : DEFAULT(); }
+  catch (e) { console.warn(e); return DEFAULT(); }
+}
+S = load();
+const P = () => S.profiles[S.mode];
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  catch { toast('保存できませんでした。ブラウザの設定や空き容量を確認してください。'); }
+}
+
+/* ---------- 計算 ---------- */
+const stockOf = key => P().stock[key] || { f: 0, n: 0 };
+function addStock(key, f, n) {
+  const s = stockOf(key), v = { f: Math.max(0, s.f + f), n: Math.max(0, s.n + n) };
+  if (v.f || v.n) P().stock[key] = v; else delete P().stock[key];
+}
+const keyOf = o => o.i[0];
+const isMoney = o => MONEY.has(o.i[0]);
+const skipped = x => P().skip[x.id] ?? !!x.s;
+const builtOf = s => P().built[s.id]?.length ?? s.b;
+const stationReady = l => l.q.every(([id, lv]) => { const s = D.hideout.find(h => h.id === id); return !s || builtOf(s) >= lv; });
+
+// まだ建てていないレベルの必要素材をすべて列挙する。on は、選んだ範囲に含まれるか
+function allUses() {
+  const out = [];
+  for (const s of D.hideout) for (const l of s.lv) if (l.l > builtOf(s)) {
+    const next = l.l === builtOf(s) + 1 && stationReady(l), skip = skipped(s);
+    // 欠陥のある壁だけはレベルの数え方が違う（6段階の修理作業）ので、レベルでは絞らない
+    const on = !skip && (S.range === 'all' || s.e === 'defective-wall' || l.l <= +S.range);
+    for (const o of l.r) if (!isMoney(o))
+      out.push({ o, key: keyOf(o), c: o.c, fir: !!o.r, next: next && !skip, skip, on, label: `${s.n} Lv.${l.l}`, find: s.n });
+  }
+  return out;
+}
+let firReserve = new Map(); // アイテムごとの「インレイド必須」の残り合計
+let uses = [];
+function recalc() {
+  uses = allUses();
+  firReserve = new Map();
+  for (const u of uses) if (u.fir && !u.skip) firReserve.set(u.key, (firReserve.get(u.key) || 0) + u.c);
+}
+// インレイド品は必須の分を取り置き、余った分だけインレイド不要の素材に回せる
+const firSpare = key => Math.max(0, stockOf(key).f - (firReserve.get(key) || 0));
+const canUse = o => { const k = keyOf(o); return o.r ? stockOf(k).f : stockOf(k).n + firSpare(k); };
+function shortage(key, F, A) {
+  const s = stockOf(key);
+  return Math.max(0, F - s.f) + Math.max(0, A - s.n - firSpare(key));
+}
+const enough = (o, c) => isMoney(o) || canUse(o) >= c;
+const levelReady = l => stationReady(l) && l.r.every(o => enough(o, o.c));
+
+function take(o, count) {
+  if (isMoney(o)) return { f: 0, n: 0 };
+  const key = keyOf(o), s = stockOf(key);
+  const d = o.r ? { f: Math.min(s.f, count), n: 0 } : { n: Math.min(s.n, count), f: 0 };
+  if (!o.r) d.f = Math.min(firSpare(key), count - d.n);
+  addStock(key, -d.f, -d.n);
+  return d;
+}
+
+/* ---------- 操作（すべて「元に戻す」に対応） ---------- */
+function act(fn) {
+  const before = JSON.stringify(S);
+  const message = fn();
+  save(); render();
+  if (message) toast(message, () => { S = normalize(JSON.parse(before)); save(); render(); });
+}
+function consume(list) { // [{o, c}] を手持ちから引き、内訳を返す
+  const log = {}; let took = 0, lack = 0;
+  for (const { o, c } of list) {
+    recalc();
+    const d = S.deduct ? take(o, c) : { f: 0, n: 0 };
+    log[o.id] = { key: keyOf(o), ...d };
+    took += d.f + d.n;
+    if (S.deduct && !isMoney(o)) lack += c - d.f - d.n;
+  }
+  return { log, text: list.every(({ o }) => isMoney(o)) ? '' : !S.deduct ?'手持ちは変えていません' : `手持ちから${took}個引きました` + (lack ? `（不足していた${lack}個は記録なし）` : '') };
+}
+const giveBack = log => { for (const d of Object.values(log || {})) if (d.key) addStock(d.key, d.f, d.n); };
+
+const setLevel = (s, level) => act(() => {
+  const logs = [...(P().built[s.id] || Array(s.b).fill({}))];
+  const up = level > logs.length;
+  const need = [];
+  while (logs.length > level) giveBack(logs.pop());
+  let text = '引いた分を手持ちに返しました';
+  if (up) {
+    const texts = [];
+    for (const l of s.lv.filter(l => l.l > logs.length && l.l <= level)) {
+      const r = consume(l.r.map(o => ({ o, c: o.c })));
+      logs.push(r.log); texts.push(r.text);
+      P().built[s.id] = logs;
+    }
+    text = texts.length === 1 ? texts[0] : S.deduct ? '各レベルの分を手持ちから引きました' : texts[0];
+  }
+  P().built[s.id] = logs;
+  return `${s.n}を Lv.${level} にしました。${text}`;
+});
+const toggleSkip = x => act(() => { P().skip[x.id] = !skipped(x); return `「${x.n}」を${skipped(x) ? '後回しにしました' : '数える対象に戻しました'}`; });
+/* ---------- 画面部品 ---------- */
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on') || k === 'value' || k === 'checked') e[k] = v;
+    else if (k === 'class') e.className = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...kids.flat().filter(k => k != null && k !== false));
+  return e;
+}
+const itemName = id => D.items[id]?.[0] || id;
+function icon(id, small) {
+  const box = h('div', { class: 'icon' + (small ? ' s' : ''), 'aria-hidden': 'true' });
+  const img = h('img', { alt: '', loading: 'lazy', src: `https://assets.tarkov.dev/${id}-icon.webp` });
+  img.onerror = () => box.replaceChildren(D.items[id]?.[1] || '?');
+  box.append(img);
+  return box;
+}
+const firTag = () => h('span', { class: 'tag fir' }, '✓ インレイド必須');
+const kana = s => s.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60)).replace(/[\s"'“”・\-]/g, '');
+const matches = (q, ...texts) => !q || kana(texts.join(' ')).includes(q);
+const itemWords = id => (D.items[id] || [id]).join(' ');
+const wordCache = new Map();
+function objWords(o) {
+  if (!wordCache.has(o)) wordCache.set(o, kana(o.i.map(itemWords).join(' ') + ' ' + (o.d || '')));
+  return wordCache.get(o);
+}
+
+let toastTimer;
+function toast(message, undo) {
+  const [span, btn] = $('toast').children;
+  span.textContent = message;
+  btn.hidden = !undo;
+  btn.onclick = () => { $('toast').hidden = true; undo(); };
+  $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, 8000);
+}
+function ask(title, text, buttons) {
+  const d = $('ask');
+  return new Promise(resolve => {
+    d.returnValue = '';
+    d.replaceChildren(h('h2', null, title), h('p', null, text), h('div', { class: 'acts' },
+      buttons.map(([label, value, main]) => h('button', { class: 'btn' + (main ? ' main' : ''), onclick: () => d.close(value) }, label))));
+    d.onclose = () => resolve(d.returnValue);
+    d.showModal();
+  });
+}
+
+/* ---------- 表示条件 ---------- */
+const V = { tab: 'items', q: { items: '', hideout: '' }, fir: 'all', sort: 'short', full: false, hide: 'open', opened: new Set() };
+const select = (label, key, options) => {
+  const s = h('select', { 'aria-label': label, onchange: () => { V[key] = s.value; render(); } }, options.map(([v, t]) => h('option', { value: v }, t)));
+  s.value = V[key];
+  return s;
+};
+const check = (label, get, set) => h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: get(), onchange: e => { set(e.target.checked); render(); } }), label);
+const deductCheck = () => check('建設時に手持ちから引く', () => S.deduct, v => { S.deduct = v; save(); });
+
+const rangeSelect = () => {
+  const s = h('select', { 'aria-label': '数える範囲', onchange: () => { S.range = s.value; save(); render(); } }, RANGES.map(([v, t]) => h('option', { value: v }, t)));
+  s.value = S.range;
+  return s;
+};
+
+function renderTools() {
+  const search = h('input', { type: 'search', value: V.q[V.tab], 'aria-label': '検索',
+    placeholder: { items: '拾ったアイテム名で検索（日本語・英語・略称）', hideout: '設備名・アイテム名で検索' }[V.tab],
+    oninput: () => { V.q[V.tab] = search.value; renderView(); } });
+  const rest = {
+    items: () => [
+      rangeSelect(),
+      select('インレイド', 'fir', [['all', 'インレイド問わず'], ['yes', 'インレイド必須あり'], ['no', 'インレイド不要の分あり']]),
+      select('並び順', 'sort', [['short', '不足が多い順'], ['name', '名前順']]),
+      check('揃った物も表示', () => V.full, v => { V.full = v; })],
+    hideout: () => [
+      select('状態', 'hide', [['open', '建設が残っている設備'], ['ready', '建設できる'], ['done', '完成した設備'], ['skip', '後回しにしたもの']]), deductCheck()],
+  }[V.tab]();
+  $('tools').replaceChildren(search, ...rest);
+}
+
+/* ---------- アイテム画面 ---------- */
+function groupItems() {
+  const map = new Map();
+  for (const u of uses) {
+    if (u.skip) continue;
+    const g = map.get(u.key) || { key: u.key, o: u.o, F: 0, A: 0, now: { F: 0, A: 0 }, full: { F: 0, A: 0 }, uses: [] };
+    const k = u.fir ? 'F' : 'A';
+    g.full[k] += u.c;
+    if (u.on) { g[k] += u.c; if (u.next) g.now[k] += u.c; g.uses.push(u); }
+    map.set(u.key, g);
+  }
+  return [...map.values()].filter(g => g.uses.length);
+}
+// 今いる物＝次に建てられる設備の分がまだ足りない物。そこが揃えば、残りは後々の分へ移る
+function measure(g) {
+  g.nowShort = shortage(g.key, g.now.F, g.now.A);
+  g.short = shortage(g.key, g.F, g.A);
+  g.isNow = g.now.F + g.now.A > 0 && (g.nowShort > 0 || !g.short);
+  return g;
+}
+function shownItems() {
+  const q = kana(V.q.items);
+  return groupItems().filter(g => (!q || objWords(g.o).includes(q)) && (V.fir === 'all' || (V.fir === 'yes' ? g.F : g.A))).map(measure);
+}
+const groupName = g => itemName(g.key);
+
+function stepper(g, type, refresh) {
+  const fir = type === 'f', want = g.isNow ? g.now : g, need = fir ? want.F : want.A, label = fir ? 'インレイド' : '通常品';
+  const now = () => stockOf(g.key)[type];
+  const set = v => {
+    const s = { ...stockOf(g.key) };
+    s[type] = Math.max(0, Math.min(99999, Math.floor(v) || 0));
+    if (s.f || s.n) P().stock[g.key] = s; else delete P().stock[g.key];
+    save(); refresh();
+  };
+  const read = () => Number(input.value.normalize('NFKC'));
+  const input = h('input', { inputmode: 'numeric', value: String(now()), 'aria-label': `${groupName(g)} ${label}の手持ち`,
+    onfocus: () => input.select(), oninput: e => { if (!e.isComposing) set(read()); }, onchange: () => { set(read()); input.value = String(now()); } });
+  const step = d => { set(now() + d); input.value = String(now()); };
+  return h('div', { class: 'step' + (fir ? ' fir' : '') },
+    h('span', { class: 'lab' }, (fir ? '✓ ' : '') + label),
+    h('button', { 'aria-label': `${label}を1つ減らす`, onclick: () => step(-1) }, '−'),
+    input,
+    h('button', { 'aria-label': `${label}を1つ増やす`, onclick: () => step(1) }, '+'),
+    h('span', { class: 'of' }, need ? '/ ' + need : ''));
+}
+
+// 数を変えたときは周りの表示だけを更新し、入力欄とボタンはそのまま残す
+function itemRow(g) {
+  const inNow = g.isNow, want = inNow ? g.now : g;
+  const s0 = stockOf(g.key), total = `使い道 ${g.uses.length}件`;
+  const spareNote = h('span', { class: 'note' }), left = h('div');
+  const toggle = h('button', { class: 'link', onclick: () => { V.opened.has(g.key) ? V.opened.delete(g.key) : V.opened.add(g.key); fold(); } });
+  const list = h('ul', { class: 'uses' },
+    [...g.uses].sort((a, b) => b.next - a.next).map(u => h('li', null,
+      h('button', { class: 'link', onclick: () => jump(u) }, u.label),
+      u.next ? h('span', { class: 'tag now' }, '次に建てられる') : null, u.fir ? firTag() : null,
+      h('span', { class: 'num' }, `${u.c}個`))));
+  const fold = () => {
+    const open = V.opened.has(g.key);
+    list.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = total + (open ? ' ▲' : ' ▼');
+  };
+  const draw = () => {
+    const short = shortage(g.key, want.F, want.A), s = stockOf(g.key), more = inNow ? shortage(g.key, g.F, g.A) - short : 0;
+    const spare = want.A ? Math.min(firSpare(g.key), Math.max(0, want.A - s.n)) : 0;
+    const fir = Math.min(more, Math.max(0, g.F - s.f) - Math.max(0, want.F - s.f));
+    spareNote.textContent = [more ? `後々さらに${more}個` + (fir ? `（インレイド必須 ${fir}個）` : '') : '', spare ? `余ったインレイド品 ${spare}個を充当` : ''].filter(Boolean).join('・');
+    left.className = 'left' + (short ? '' : ' ok');
+    left.replaceChildren(...(short ? [h('span', { class: 'note' }, 'あと'), h('br'), h('b', null, String(short))] : [more ? '今の分は揃った' : '揃った']));
+  };
+  fold(); draw();
+  const refresh = () => { draw(); summary(); };
+  return h('section', { class: 'item' },
+    h('div', { class: 'row' }, icon(g.o.i[0]),
+      h('div', null, h('div', { class: 'name' }, groupName(g)),
+        h('div', { class: 'sub' },
+          want.F && want.A ? h('span', { class: 'tag fir' }, `✓ ${want.F}個はインレイド必須`) : want.F ? firTag() : h('span', { class: 'tag' }, 'インレイド不要'),
+          toggle, spareNote)),
+      left,
+      h('div', { class: 'steps' },
+        (g.full.F || s0.f) ? stepper(g, 'f', refresh) : null,
+        (g.full.A || s0.n) ? stepper(g, 'n', refresh) : null)),
+    list);
+}
+
+function summary() {
+  if (!$('sumNow') && !$('sumLater')) return;
+  const sum = { true: [0, 0, 0], false: [0, 0, 0] };
+  for (const g of shownItems()) {
+    const want = g.isNow ? g.now : g, all = g.isNow ? g.nowShort : g.short, f = Math.max(0, want.F - stockOf(g.key).f), s = sum[g.isNow];
+    if (all) s[0]++;
+    s[1] += f; s[2] += all - f;
+  }
+  for (const [id, [kinds, fir, normal]] of [['sumNow', sum.true], ['sumLater', sum.false]])
+    if ($(id)) $(id).textContent = kinds ? `不足 ${kinds}種類：インレイド ${fir}個、通常品 ${normal}個` : '不足なし';
+}
+function viewItems() {
+  const q = kana(V.q.items), out = [];
+  if (S.intro) out.push(h('div', { class: 'intro' },
+    h('b', null, 'はじめに'),
+    h('ol', null,
+      h('li', null, '「設備」で、もう建ててあるレベルを押して登録する'),
+      h('li', null, '次に建てられる設備の分は「今いるもの」、その先の分は「後々必要なもの」に出る'),
+      h('li', null, 'この画面で手持ちの数を入れる。以後はレイドから戻ったら＋を押すだけ')),
+    h('p', { class: 'note' }, '「設備」で建設を押すと、使った分が手持ちと必要数の両方から自動で減ります。'),
+    h('button', { class: 'btn', onclick: () => { S.intro = false; save(); render(); } }, '閉じる')));
+  let list = shownItems();
+  // 検索中は「拾うべきか」を確かめたいので、揃った物も出す
+  if (!V.full && !q) list = list.filter(g => g.short);
+  const collator = new Intl.Collator('ja');
+  list.sort((a, b) => (V.sort === 'short' && (b.isNow ? b.nowShort : b.short) - (a.isNow ? a.nowShort : a.short)) || collator.compare(groupName(a), groupName(b)));
+  // 範囲外の用途だけがある物を「不要」と誤解しないように知らせる
+  const later = q.length < 2 ? [] : uses.filter(u => !u.on && objWords(u.o).includes(q));
+  const laterBox = later.length && h('div', { class: 'intro' }, h('b', null, '今は数えていない用途'),
+    h('ul', { class: 'obj' }, later.map(u => h('li', null, icon(u.key, true),
+      h('div', null, h('div', null, itemName(u.key)),
+        h('div', { class: 'sub' }, h('span', { class: 'note' }, u.label + (u.skip ? '（後回し中）' : '')), u.fir ? firTag() : null)),
+      h('div', { class: 'have' }, `${u.c}個`)))));
+  const now = list.filter(g => g.isNow), after = list.filter(g => !g.isNow);
+  if (q && !list.length) out.push(h('p', { class: 'empty' }, '今の表示条件では、必要なアイテムに該当しません。'));
+  if (now.length || !q) out.push(
+    h('div', { class: 'sec' }, h('h2', null, '今いるもの'), h('span', { class: 'note' }, '次に建てられる設備の分'), h('span', { class: 'note', id: 'sumNow' })),
+    ...(now.length ? now.map(itemRow) : [h('p', { class: 'empty' }, V.fir === 'all' ? '次の建設に足りない素材はありません。「設備」で建設すると、次の分がここに出ます。' : 'この条件で今足りないものはありません。')]));
+  if (after.length) {
+    const fold = S.foldLater && !q; // 検索中は見落とさないよう必ず開く
+    out.push(h('div', { class: 'sec' + (now.length || !q ? ' later' : '') }, h('h2', null, '後々必要なもの'), h('span', { class: 'note' }, 'その先のレベルの分'), h('span', { class: 'note', id: 'sumLater' }),
+      q ? null : h('button', { class: 'link', 'aria-expanded': String(!fold), onclick: () => { S.foldLater = !fold; save(); render(); } }, fold ? '表示する ▼' : 'たたむ ▲')));
+    if (!fold) out.push(...after.map(itemRow));
+  }
+  if (laterBox) out.push(laterBox);
+  return out;
+}
+function jump(u) {
+  V.tab = 'hideout'; V.q.hideout = u.find; V.hide = 'open';
+  render(); scrollTo(0, 0);
+}
+
+/* ---------- 設備画面 ---------- */
+function objRow(o) {
+  const money = isMoney(o), have = canUse(o);
+  return h('li', null, icon(o.i[0], true),
+    h('div', null, h('div', null, itemName(o.i[0])), money ? null : h('div', { class: 'sub' }, o.r ? firTag() : h('span', { class: 'tag' }, 'インレイド不要'))),
+    h('div', { class: 'have' + (!money && have >= o.c ? ' ok' : '') }, money ? o.c.toLocaleString() : `手持ち ${have} / ${o.c}`));
+}
+function viewHideout() {
+  const q = kana(V.q.hideout);
+  const next = s => s.lv.find(l => l.l === builtOf(s) + 1);
+  const list = D.hideout.filter(s => (matches(q, s.n, s.e) || s.lv.some(l => l.l > builtOf(s) && l.r.some(o => objWords(o).includes(q)))) && {
+    open: () => !skipped(s) && next(s), ready: () => !skipped(s) && next(s) && levelReady(next(s)), done: () => !skipped(s) && !next(s), skip: () => skipped(s) }[V.hide]());
+  // 建設できる設備、前提が揃った設備、その他の順に並べる
+  const rank = s => { const l = next(s); return !l || skipped(s) ? 3 : levelReady(l) ? 0 : stationReady(l) ? 1 : 2; };
+  const order = new Map(list.map(s => [s, rank(s)]));
+  list.sort((a, b) => order.get(a) - order.get(b));
+  const cards = list.map(s => {
+    const l = next(s), now = builtOf(s), off = skipped(s);
+    const lack = l ? l.q.map(([id, lv]) => [D.hideout.find(x => x.id === id), lv]).filter(([x, lv]) => x && builtOf(x) < lv) : [];
+    return h('article', { class: 'card' + (off ? ' off' : '') },
+      h('div', { class: 'head' }, h('h2', null, s.n),
+        h('div', { class: 'levels', role: 'group', 'aria-label': `${s.n}の現在のレベル` }, s.lv.map(x => h('button', {
+          'aria-pressed': String(x.l <= now), title: x.l === now ? `Lv.${x.l - 1} に戻す` : `Lv.${x.l} にする`, onclick: () => setLevel(s, x.l === now ? x.l - 1 : x.l) }, `Lv.${x.l}`))),
+        l && !off && levelReady(l) ? h('span', { class: 'tag ready' }, '建設できる') : null,
+        h('div', { class: 'acts' }, h('button', { class: 'link', onclick: () => toggleSkip(s) }, off ? '数える対象に戻す' : '後回しにする'),
+          l && !off ? h('button', { class: 'btn main', onclick: () => setLevel(s, l.l) }, `Lv.${l.l} を建設`) : null)),
+      lack.length ? h('p', { class: 'note' }, '先に必要な設備：' + lack.map(([x, lv]) => `${x.n} Lv.${lv}`).join('、')) : null,
+      l && !off && l.r.length ? h('ul', { class: 'obj' }, l.r.map(objRow)) : null);
+  });
+  return cards.length ? cards : [h('p', { class: 'empty' }, '該当する設備はありません。')];
+}
+
+/* ---------- 設定 ---------- */
+function openSettings() {
+  const d = $('settings');
+  const pick = (key, options) => { const s = h('select', { 'aria-label': key, onchange: () => { S[key] = s.value; save(); render(); } }, options.map(([v, t]) => h('option', { value: v }, t))); s.value = S[key]; return s; };
+  const status = h('p', { class: 'note', role: 'status' }, `データの日付：${new Date(D.at).toLocaleDateString('ja-JP')}（tarkov.dev）`);
+  const update = h('button', { class: 'btn', onclick: async () => {
+    update.disabled = true; status.textContent = '取得中…';
+    try {
+      const data = await fetchData();
+      D = data; wordCache.clear(); render();
+      status.textContent = '最新データに更新しました。';
+      try { localStorage.setItem(DATA_KEY, JSON.stringify(data)); } catch { status.textContent = '更新しましたが保存できず、次回は元のデータに戻ります。'; }
+    } catch (e) { console.warn(e); status.textContent = '取得できませんでした。今のデータのまま使えます。ネット接続を確認して、もう一度お試しください。'; }
+    update.disabled = false;
+  } }, '最新データに更新');
+  const file = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => {
+    const f = file.files[0];
+    if (!f) return;
+    try { const next = normalize(JSON.parse(await f.text())); d.close(); act(() => { S = next; return 'バックアップから復元しました'; }); }
+    catch { status2.textContent = 'このファイルは読み込めませんでした。「ファイルに保存」で作ったファイルを選んでください。'; }
+    file.value = '';
+  } });
+  const status2 = h('p', { class: 'note', role: 'status' }, '記録はこのブラウザの中だけにあります。閲覧データ（サイトデータ）を消すと失われるので、ときどき保存してください。');
+  d.replaceChildren(h('h2', null, '設定'),
+    h('h3', null, 'ゲームモード'),
+    h('p', { class: 'note' }, '建設状況と手持ちは、モードごとに別々に記録します。'),
+    h('div', { class: 'acts' }, pick('mode', [['regular', 'PvP'], ['pve', 'PvE']])),
+    h('h3', null, '設備のデータ'), status, h('div', { class: 'acts' }, update),
+    h('h3', null, '記録のバックアップ'), status2,
+    h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: exportFile }, 'ファイルに保存'), h('button', { class: 'btn', onclick: () => file.click() }, 'ファイルから復元'), file,
+      h('button', { class: 'btn', onclick: async () => {
+        d.close();
+        const name = S.mode === 'pve' ? 'PvE' : 'PvP';
+        if (await ask(`${name}の記録をリセットしますか？`, `${name}の手持ちと設備の記録をすべて空にします。ワイプ後の再スタート用です。`, [['リセットする', 'yes'], ['やめる', '']]))
+          act(() => { S.profiles[S.mode] = PROFILE(); return `${name}の記録をリセットしました`; });
+      } }, '記録をリセット')),
+    h('div', { class: 'acts close' }, h('button', { class: 'btn main', onclick: () => d.close() }, '閉じる')));
+  d.showModal();
+}
+function exportFile() {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' }));
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  h('a', { href: url, download: `tarkov-hideout-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}.json` }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ---------- 描画 ---------- */
+function renderView() {
+  recalc();
+  $('view').replaceChildren(...{ items: viewItems, hideout: viewHideout }[V.tab]());
+  summary();
+}
+function render() {
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === V.tab)));
+  renderTools(); renderView();
+}
+document.querySelectorAll('nav button').forEach(b => { b.onclick = () => { V.tab = b.dataset.tab; render(); scrollTo(0, 0); }; });
+$('openSettings').onclick = openSettings;
+addEventListener('storage', e => { if (e.key === KEY || e.key === null) { S = load(); render(); } });
+navigator.storage?.persist?.().catch(() => {});
+render();
+</script>
+</body>
+</html>
