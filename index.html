@@ -177,16 +177,19 @@ let D;
 
 /* ---------- 進み具合の保存 ---------- */
 const PROFILE = () => ({ stock: {}, skip: {}, built: {} });
-const DEFAULT = () => ({ mode: 'regular', range: 'all', foldLater: false, deduct: true, intro: true, profiles: { regular: PROFILE(), pve: PROFILE() } });
+const DEFAULT = () => ({ mode: 'regular', range: 'all', foldLater: false, sort: 'short', deduct: true, intro: true, profiles: { regular: PROFILE(), pve: PROFILE() } });
 function normalize(raw) {
   if (!raw?.profiles) throw new Error('invalid');
   const s = { ...DEFAULT(), ...raw };
   if (s.mode !== 'pve') s.mode = 'regular';
   if (s.range === 'next') s.foldLater = true; // 以前の「次に建てられる分だけ」は、後々の分をたたんだ状態に引き継ぐ
+  if (!SORTS.some(([v]) => v === s.sort)) s.sort = 'short';
   if (!RANGES.some(([v]) => v === s.range)) s.range = 'all';
   s.profiles = { regular: { ...PROFILE(), ...raw.profiles.regular }, pve: { ...PROFILE(), ...raw.profiles.pve } };
   return s;
 }
+// ゲームのスタッシュ検索画面は、アイテムの内部 ID の順に並ぶ
+const SORTS = [['short', '不足が多い順'], ['game', 'ゲームの検索画面順'], ['name', '名前順']];
 const RANGES = [['all', 'すべてのレベル'], ['2', 'Lv.2 までの分'], ['1', 'Lv.1 の分だけ']];
 let S;
 function load() {
@@ -341,7 +344,7 @@ function ask(title, text, buttons) {
 }
 
 /* ---------- 表示条件 ---------- */
-const V = { tab: 'items', q: { items: '', hideout: '' }, fir: 'all', sort: 'short', full: false, hide: 'open', opened: new Set() };
+const V = { tab: 'items', q: { items: '', hideout: '' }, fir: 'all', full: false, hide: 'open', opened: new Set() };
 const select = (label, key, options) => {
   const s = h('select', { 'aria-label': label, onchange: () => { V[key] = s.value; render(); } }, options.map(([v, t]) => h('option', { value: v }, t)));
   s.value = V[key];
@@ -356,6 +359,12 @@ const rangeSelect = () => {
   return s;
 };
 
+const sortSelect = () => {
+  const s = h('select', { 'aria-label': '並び順', onchange: () => { S.sort = s.value; save(); render(); } }, SORTS.map(([v, t]) => h('option', { value: v }, t)));
+  s.value = S.sort;
+  return s;
+};
+
 function renderTools() {
   const search = h('input', { type: 'search', value: V.q[V.tab], 'aria-label': '検索',
     placeholder: { items: '拾ったアイテム名で検索（日本語・英語・略称）', hideout: '設備名・アイテム名で検索' }[V.tab],
@@ -364,12 +373,11 @@ function renderTools() {
     items: () => [
       rangeSelect(),
       select('インレイド', 'fir', [['all', 'インレイド問わず'], ['yes', 'インレイド必須あり'], ['no', 'インレイド不要の分あり']]),
-      select('並び順', 'sort', [['short', '不足が多い順'], ['name', '名前順']]),
-      check('揃った物も表示', () => V.full, v => { V.full = v; })],
+      sortSelect(), S.sort === 'game' ? null : check('揃った物も表示', () => V.full, v => { V.full = v; })],
     hideout: () => [
       select('状態', 'hide', [['open', '建設が残っている設備'], ['ready', '建設できる'], ['done', '完成した設備'], ['skip', '後回しにしたもの']]), deductCheck()],
   }[V.tab]();
-  $('tools').replaceChildren(search, ...rest);
+  $('tools').replaceChildren(search, ...rest.filter(Boolean));
 }
 
 /* ---------- アイテム画面 ---------- */
@@ -389,7 +397,8 @@ function groupItems() {
 function measure(g) {
   g.nowShort = shortage(g.key, g.now.F, g.now.A);
   g.short = shortage(g.key, g.F, g.A);
-  g.isNow = g.now.F + g.now.A > 0 && (g.nowShort > 0 || !g.short);
+  // ゲーム順では画面と見比べて入力できるよう、今と後々を分けず合計で出す
+  g.isNow = S.sort !== 'game' && g.now.F + g.now.A > 0 && (g.nowShort > 0 || !g.short);
   return g;
 }
 function shownItems() {
@@ -423,6 +432,7 @@ function stepper(g, type, refresh) {
 function itemRow(g) {
   const inNow = g.isNow, want = inNow ? g.now : g;
   const s0 = stockOf(g.key), total = `使い道 ${g.uses.length}件`;
+  const nowTag = h('span', { class: 'tag now' }, '今いる');
   const spareNote = h('span', { class: 'note' }), left = h('div');
   const toggle = h('button', { class: 'link', onclick: () => { V.opened.has(g.key) ? V.opened.delete(g.key) : V.opened.add(g.key); fold(); } });
   const list = h('ul', { class: 'uses' },
@@ -441,6 +451,7 @@ function itemRow(g) {
     const spare = want.A ? Math.min(firSpare(g.key), Math.max(0, want.A - s.n)) : 0;
     const fir = Math.min(more, Math.max(0, g.F - s.f) - Math.max(0, want.F - s.f));
     spareNote.textContent = [more ? `後々さらに${more}個` + (fir ? `（インレイド必須 ${fir}個）` : '') : '', spare ? `余ったインレイド品 ${spare}個を充当` : ''].filter(Boolean).join('・');
+    nowTag.hidden = S.sort !== 'game' || !shortage(g.key, g.now.F, g.now.A);
     left.className = 'left' + (short ? '' : ' ok');
     left.replaceChildren(...(short ? [h('span', { class: 'note' }, 'あと'), h('br'), h('b', null, String(short))] : [more ? '今の分は揃った' : '揃った']));
   };
@@ -448,10 +459,10 @@ function itemRow(g) {
   const refresh = () => { draw(); summary(); };
   return h('section', { class: 'item' },
     h('div', { class: 'row' }, icon(g.o.i[0]),
-      h('div', null, h('div', { class: 'name' }, groupName(g)),
+      h('div', null, h('div', { class: 'name' }, S.sort === 'game' && D.items[g.key]?.[3] ? [D.items[g.key][3], ' ', h('span', { class: 'note' }, groupName(g))] : groupName(g)),
         h('div', { class: 'sub' },
           want.F && want.A ? h('span', { class: 'tag fir' }, `✓ ${want.F}個はインレイド必須`) : want.F ? firTag() : h('span', { class: 'tag' }, 'インレイド不要'),
-          toggle, spareNote)),
+          nowTag, toggle, spareNote)),
       left,
       h('div', { class: 'steps' },
         (g.full.F || s0.f) ? stepper(g, 'f', refresh) : null,
@@ -482,9 +493,10 @@ function viewItems() {
     h('button', { class: 'btn', onclick: () => { S.intro = false; save(); render(); } }, '閉じる')));
   let list = shownItems();
   // 検索中は「拾うべきか」を確かめたいので、揃った物も出す
-  if (!V.full && !q) list = list.filter(g => g.short);
+  if (!V.full && !q && S.sort !== 'game') list = list.filter(g => g.short);
   const collator = new Intl.Collator('ja');
-  list.sort((a, b) => (V.sort === 'short' && (b.isNow ? b.nowShort : b.short) - (a.isNow ? a.nowShort : a.short)) || collator.compare(groupName(a), groupName(b)));
+  if (S.sort === 'game') list.sort((a, b) => a.key < b.key ? -1 : 1);
+  else list.sort((a, b) => (S.sort === 'short' && (b.isNow ? b.nowShort : b.short) - (a.isNow ? a.nowShort : a.short)) || collator.compare(groupName(a), groupName(b)));
   // 範囲外の用途だけがある物を「不要」と誤解しないように知らせる
   const later = q.length < 2 ? [] : uses.filter(u => !u.on && objWords(u.o).includes(q));
   const laterBox = later.length && h('div', { class: 'intro' }, h('b', null, '今は数えていない用途'),
@@ -494,6 +506,12 @@ function viewItems() {
       h('div', { class: 'have' }, `${u.c}個`)))));
   const now = list.filter(g => g.isNow), after = list.filter(g => !g.isNow);
   if (q && !list.length) out.push(h('p', { class: 'empty' }, '今の表示条件では、必要なアイテムに該当しません。'));
+  if (S.sort === 'game') {
+    if (list.length) out.push(h('div', { class: 'sec' }, h('h2', null, 'すべての素材'), h('span', { class: 'note' }, 'ゲームの検索画面と同じ順'), h('span', { class: 'note', id: 'sumLater' })), ...list.map(itemRow));
+    else if (!q) out.push(h('p', { class: 'empty' }, 'この条件に当てはまる素材はありません。'));
+    if (laterBox) out.push(laterBox);
+    return out;
+  }
   if (now.length || !q) out.push(
     h('div', { class: 'sec' }, h('h2', null, '今いるもの'), h('span', { class: 'note' }, '次に建てられる設備の分'), h('span', { class: 'note', id: 'sumNow' })),
     ...(now.length ? now.map(itemRow) : [h('p', { class: 'empty' }, V.fir === 'all' ? '次の建設に足りない素材はありません。「設備」で建設すると、次の分がここに出ます。' : 'この条件で今足りないものはありません。')]));
